@@ -113,7 +113,8 @@ export function WeekNav({ slug }: { slug: string }) {
 export function Price({ value, label }: { value: number; label?: string }) {
   const { dollars, cents } = splitMoney(value);
   return (
-    <span className="price" aria-label={`${dollars},${cents} $${label ? " " + label : ""}`}>
+    <span className="price">
+      <span className="sr-only">{`${dollars},${cents} $${label ? " " + label : ""}`}</span>
       <span aria-hidden="true">
         {dollars}
         <sup>,{cents}</sup>

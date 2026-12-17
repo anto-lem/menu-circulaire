@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Footer, Header, Price, Steps } from "@/components/Site";
 import { EmailForm, Tonight } from "@/components/Interactive";
 import ScrollExpand from "@/components/hx/ScrollExpand";
-import CapsuleStack from "@/components/hx/CapsuleStack";
-import LightRays from "@/components/hx/LightRays";
+import { CapsuleStackLazy as CapsuleStack } from "@/components/hx/Lazy";
+import LightRays from "@/components/hx/LightRaysLazy";
 import { faq, money, plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import { coutParPortion, prixSouper, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
@@ -36,7 +36,7 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero__grid">
             <div className="hero__text">
-              <h1 className="h1 rise">Tes soupers de la semaine, en rabais.</h1>
+              <h1 className="h1">Tes soupers de la semaine, en rabais.</h1>
               <p className="lead rise-2">
                 Chaque jeudi, on lit les circulaires de Maxi, Super C, IGA, Metro et Provigo et on t'envoie 5 soupers
                 simples, la liste d'épicerie et le coût total.
@@ -45,9 +45,17 @@ export default function Home() {
                 <EmailForm source="accueil" />
               </div>
             </div>
-            <div className="hero__media rise-3">
+            <div className="hero__media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={vedette.photo} alt={vedette.alt} width={960} height={1200} fetchPriority="high" />
+              <img
+                src={vedette.photo}
+                srcSet={`${vedette.photo.replace(".jpg", "-480.webp")} 480w, ${vedette.photo.replace(".jpg", "-960.webp")} 960w`}
+                sizes="(max-width: 900px) 100vw, 45vw"
+                alt={vedette.alt}
+                width={960}
+                height={1200}
+                fetchPriority="high"
+              />
               <div className="hero__note">
                 <p>
                   {semaine.meals.length} soupers pour {semaine.people}
@@ -100,7 +108,9 @@ export default function Home() {
             </h2>
             <p className="lead">Quatre des cinq soupers, avec ce qu'ils coûtent pour {semaine.people}.</p>
           </div>
-          <CapsuleStack cards={apercu} label="Aperçu de la semaine : quatre soupers qui s'empilent pendant le défilement" />
+          <div className="hx-slot" style={{ minHeight: `calc(${apercu.length} * 156.25svh)` }}>
+            <CapsuleStack cards={apercu} label="Aperçu de la semaine : quatre soupers qui s'empilent pendant le défilement" />
+          </div>
         </section>
 
         <section className="section field-blush" aria-labelledby="facture">

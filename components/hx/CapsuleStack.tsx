@@ -14,7 +14,7 @@ font-family:var(--sans);-webkit-font-smoothing:antialiased;--capsulestack0519-vi
 .capsulestack0519[data-preview]{overflow:hidden}
 .capsulestack0519[data-driver='page']{height:auto;overflow-x:clip}
 .capsulestack0519:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
-.capsulestack0519__stage{position:relative;z-index:1;width:100%;pointer-events:none}
+.capsulestack0519__stage{position:relative;z-index:1;width:100%;pointer-events:none;height:calc(var(--capsulestack0519-n,4) * 156.25svh)}
 .capsulestack0519__viewport{position:sticky;top:0;width:100%;height:100vh;height:var(--capsulestack0519-view);overflow:hidden}
 .capsulestack0519__card{position:absolute;inset:0;padding:var(--capsulestack0519-pad,24px);transform:translate3d(0,100vh,0);visibility:hidden;will-change:transform;pointer-events:auto;margin:0}
 .capsulestack0519__card-wrapper{position:relative;width:100%;height:100%;will-change:transform,opacity}
@@ -474,7 +474,7 @@ export default function CapsuleStack({ cards, label }: { cards: { src: string; a
 
   return (
     <div ref={__root}>
-      <div className="capsulestack0519" data-driver="page" style={{ '--capsulestack0519-bg': '#fbf5ec', '--capsulestack0519-fg': '#050506', '--capsulestack0519-pad': '24px', '--capsulestack0519-shade': '0.35' }} role="region" aria-label={label}>
+      <div className="capsulestack0519" data-driver="page" style={{ '--capsulestack0519-bg': '#fbf5ec', '--capsulestack0519-fg': '#050506', '--capsulestack0519-pad': '24px', '--capsulestack0519-shade': '0.35', '--capsulestack0519-n': String(cards.length) }} role="region" aria-label={label}>
         <section className="capsulestack0519__stage">
           <div className="capsulestack0519__viewport"></div>
         </section>

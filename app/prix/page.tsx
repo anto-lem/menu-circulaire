@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Site";
-import LightRays from "@/components/hx/LightRays";
+import LightRays from "@/components/hx/LightRaysLazy";
 import { plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 

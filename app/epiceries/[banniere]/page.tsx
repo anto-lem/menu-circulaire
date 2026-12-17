@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
 import CapsuleStack from "@/components/hx/CapsuleStack";
@@ -44,6 +45,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
   const total = totalBanniere(semaine, b.nom);
   const lignes = soupers.flatMap((s) => s.lines.map((l) => ({ ...l, day: s.meal.day })));
 
+  if (soupers.length > 1) preload(soupers[0].meal.photo, { as: "image", fetchPriority: "high" });
   const jsonLd = filAriane([{ name: `Rabais de ${b.nom}`, path: `/epiceries/${b.slug}` }]);
   const utilisees = totauxParBanniere(semaine).map((x) => x.nom);
   const autres = bannieres.filter((x) => x.nom !== b.nom);
@@ -53,7 +55,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
       <Header />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Soupers avec les rabais de {b.nom}</h1>
+          <h1 className="h1">Soupers avec les rabais de {b.nom}</h1>
           <p className="lead rise-2">
             {lignes.length > 0
               ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${semaine.endLabel}.`

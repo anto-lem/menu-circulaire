@@ -10,8 +10,8 @@ const CSS = `
 .sxp-root[data-driver='self']::-webkit-scrollbar{display:none}
 .sxp-root[data-frozen='on']{overflow:hidden}
 .sxp-root:focus-visible{outline:2px solid #f5f3df;outline-offset:-2px}
-.sxp-track{position:relative;width:100%}
-.sxp-stage{position:sticky;top:0;width:100%;overflow:hidden;--sxp-title-size:4rem}
+.sxp-track{position:relative;width:100%;height:255svh}
+.sxp-stage{position:sticky;top:0;width:100%;height:100svh;overflow:hidden;--sxp-title-size:4rem}
 .sxp-frame{position:absolute;inset:0;clip-path:inset(18% 28% 18% 28% round 28px);will-change:clip-path}
 .sxp-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:center;user-select:none;-webkit-user-drag:none}
 .sxp-scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.1) 45%,rgba(0,0,0,.35))}
@@ -94,7 +94,17 @@ export default function ScrollExpand({ image, alt, title = "Toute l'épicerie de
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onResize);
     const ro=new ResizeObserver(onResize);ro.observe(root);
-    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);ro.disconnect();if(raf)cancelAnimationFrame(raf);};
+    // La vidéo ne se charge qu'à l'approche de la section, et ne joue pas si l'animation est réduite.
+    let io=null;
+    if(media.tagName==='VIDEO'){
+      io=new IntersectionObserver((es)=>{if(!es[0].isIntersecting)return;io.disconnect();io=null;
+        if(media.dataset.poster){media.poster=media.dataset.poster;}
+        media.querySelectorAll('source[data-src]').forEach(el=>{el.src=el.dataset.src;el.removeAttribute('data-src')});
+        media.load();if(!reduceMotion){const pr=media.play();if(pr&&pr.catch)pr.catch(()=>{});}
+      },{rootMargin:'60% 0px'});
+      io.observe(root);
+    }
+    return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onResize);ro.disconnect();if(io)io.disconnect();if(raf)cancelAnimationFrame(raf);};
   }, []);
 
   return (
@@ -105,9 +115,9 @@ export default function ScrollExpand({ image, alt, title = "Toute l'épicerie de
             {image ? (
               <img className="sxp-media" style={{ transform: 'scale(1.28)' }} src={image} alt={alt ?? ''} draggable="false" decoding="async" loading="lazy" />
             ) : (
-            <video className="sxp-media" style={{ transform: 'scale(1.28)' }} autoPlay muted loop playsInline preload="metadata" poster="/assets/world/scene-01-poster.webp" aria-label="Un comptoir de cuisine rempli d'épicerie qui se vide souper après souper">
-                <source src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
-                <source src="/assets/world/scene-01.mp4" type="video/mp4" />
+            <video className="sxp-media" style={{ transform: 'scale(1.28)' }} muted loop playsInline preload="none" data-poster="/assets/world/scene-01-poster.webp" aria-label="Un comptoir de cuisine rempli d'épicerie qui se vide souper après souper">
+                <source data-src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
+                <source data-src="/assets/world/scene-01.mp4" type="video/mp4" />
               </video>
             )}
             <div className="sxp-scrim" style={{ opacity: '0' }}></div>

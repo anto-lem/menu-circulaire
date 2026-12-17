@@ -66,7 +66,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
       <Header current="semaine" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 h1--data rise">Idées de soupers {semaine.label}</h1>
+          <h1 className="h1 h1--data">Idées de soupers {semaine.label}</h1>
           <p className="lead rise-2">
             {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Prix
             valides jusqu'au {semaine.endLabel}.
@@ -99,11 +99,11 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
         </nav>
 
         <div className="wrap">
-          {meals.map((m) => (
+          {meals.map((m, i) => (
             <article key={m.id} id={m.id} className="recipe">
               <div className="recipe__img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.photo} alt={m.alt} width={960} height={1200} loading="lazy" />
+                <img src={m.photo} alt={m.alt} width={960} height={1200} loading={i === 0 ? "eager" : "lazy"} />
               </div>
               <div className="recipe__body">
                 <p className="recipe__day">

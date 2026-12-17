@@ -900,7 +900,7 @@ p {
 }
 .recipe__day {
   font-family: var(--serif);
-  color: var(--tomato);
+  color: var(--tomato-dark);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -1497,4 +1497,50 @@ p {
 }
 .capsule--tight {
   padding-top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hauteurs réservées des effets au défilement : leur CSS arrive avec le JavaScript,
+   alors on pose la hauteur dès le rendu serveur pour éviter que la page saute. */
+.sxp-track {
+  position: relative;
+  height: 255svh;
+}
+.sxp-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.capsulestack0519__stage {
+  position: relative;
+  height: calc(var(--capsulestack0519-n, 4) * 156.25svh);
+}
+.risecurtain0264__stage {
+  position: relative;
+  height: calc(var(--risecurtain0264-length, 5) * 100svh);
+}
+@media (orientation: portrait) {
+  .risecurtain0264__stage {
+    height: calc(var(--risecurtain0264-length, 4) * 100svh);
+  }
+}
+.hx-slot--rising {
+  min-height: 500svh;
+}
+@media (orientation: portrait) {
+  .hx-slot--rising {
+    min-height: 400svh;
+  }
 }
