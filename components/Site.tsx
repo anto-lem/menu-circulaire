@@ -74,7 +74,7 @@ export function WeekNav({ slug }: { slug: string }) {
   const { precedente, suivante } = semainesVoisines(slug);
   if (!precedente && !suivante) {
     return (
-      <nav className="wrap weeknav" aria-label="Autres semaines">
+      <nav className="wrap weeknav weeknav--seul" aria-label="Autres semaines">
         <Link href="/semaines" className="weeknav__item">
           <span className="weeknav__dir">Archives</span>
           <span className="weeknav__name">Toutes les semaines</span>

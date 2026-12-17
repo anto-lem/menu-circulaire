@@ -1180,6 +1180,9 @@ p {
   gap: 1rem;
   padding-block: clamp(2rem, 4vw, 3rem);
 }
+.weeknav--seul {
+  grid-template-columns: 1fr;
+}
 .weeknav__item {
   display: grid;
   align-content: center;

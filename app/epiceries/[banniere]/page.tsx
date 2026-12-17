@@ -49,10 +49,11 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
       <Header />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Soupers avec les rabais de {b.nom} cette semaine</h1>
+          <h1 className="h1 rise">Soupers avec les rabais de {b.nom}</h1>
           <p className="lead rise-2">
-            Ce que nos soupers {semaine.label} achètent chez {b.nom}. Prix de la circulaire, valides jusqu'au{" "}
-            {semaine.endLabel}.
+            {lignes.length > 0
+              ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${semaine.endLabel}.`
+              : `Cette semaine, ${semaine.label}, nos soupers n'utilisent aucun rabais de ${b.nom}.`}
           </p>
           {total > 0 ? (
             <div className="rise-3">
@@ -129,7 +130,8 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
               <h2 className="h2">Rien de {b.nom} dans le plan de cette semaine</h2>
               <p>
                 Les soupers {semaine.label} sont montés avec les rabais d'autres bannières. On publie une nouvelle
-                sélection chaque jeudi : {b.nom} ({b.groupe}) revient dès que sa circulaire offre de vrais rabais.
+                sélection chaque jeudi : {b.nom}, du groupe {b.groupe}, revient dès que sa circulaire offre de vrais
+                rabais.
               </p>
               <p>
                 <Link href={`/semaine/${semaine.slug}`} className="link">
@@ -143,7 +145,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
         <section className="section field-butter" aria-labelledby="go">
           <div className="wrap cta">
             <h2 id="go" className="h2">
-              Tes menus montés sur l'épicerie que tu choisis.
+              Ton menu, monté sur ton épicerie.
             </h2>
             <EmailForm source={`epicerie-${b.slug}`} />
           </div>
