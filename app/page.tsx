@@ -26,15 +26,12 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero__grid">
             <div className="hero__text">
-              <p className="hero__tag rise">
-                <b>{money(coutParPortion(semaine))}</b> la portion cette semaine
-              </p>
-              <h1 className="h1 rise-2">Tes soupers de la semaine, en rabais.</h1>
-              <p className="lead rise-3">
+              <h1 className="h1 rise">Tes soupers de la semaine, en rabais.</h1>
+              <p className="lead rise-2">
                 Chaque jeudi, on lit les circulaires de Maxi, Super C, IGA, Metro et Provigo et on t'envoie 5 soupers
                 simples, la liste d'épicerie et le coût total.
               </p>
-              <div className="rise-4">
+              <div className="rise-3">
                 <EmailForm source="accueil" />
               </div>
             </div>
@@ -54,7 +51,9 @@ export default function Home() {
               <div className="hero__note">
                 <p>
                   {semaine.meals.length} soupers pour {semaine.people}
-                  <small>Semaine {semaine.label}</small>
+                  <small>
+                    Semaine {semaine.label} · {money(coutParPortion(semaine))} la portion
+                  </small>
                 </p>
                 <Price value={total} />
               </div>
@@ -146,11 +145,20 @@ export default function Home() {
         </section>
 
         <section className="section field-white" aria-labelledby="questions">
-          <div className="wrap">
-            <div className="section__head">
+          <div className="wrap faqgrid">
+            <div className="faqgrid__intro">
               <h2 id="questions" className="h2">
                 Tes questions
               </h2>
+              <p className="lead">
+                Les prix viennent des circulaires de la semaine, avant taxes. Ils changent selon la succursale et la
+                région : le prix affiché en magasin a toujours le dernier mot.
+              </p>
+              <p>
+                <Link href="/sources-et-avertissement" className="link">
+                  D'où viennent les prix
+                </Link>
+              </p>
             </div>
             <div className="faq">
               {faq.map((f) => (

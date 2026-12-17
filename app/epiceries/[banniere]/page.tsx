@@ -12,6 +12,7 @@ import {
   semaineCourante,
   soupersAvecBanniere,
   totalBanniere,
+  totauxParBanniere,
 } from "@/lib/semaines";
 
 export function generateStaticParams() {
@@ -43,6 +44,8 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
   const lignes = soupers.flatMap((s) => s.lines.map((l) => ({ ...l, day: s.meal.day })));
 
   const jsonLd = filAriane([{ name: `Rabais de ${b.nom}`, path: `/epiceries/${b.slug}` }]);
+  const utilisees = totauxParBanniere(semaine).map((x) => x.nom);
+  const autres = bannieres.filter((x) => x.nom !== b.nom);
 
   return (
     <>
@@ -59,6 +62,15 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
             <div className="rise-3">
               <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} />
             </div>
+          ) : null}
+          {soupers.length > 0 ? (
+            <ul className="herostrip rise-3">
+              {soupers.map(({ meal }) => (
+                <li key={meal.id}>
+                  <img src={meal.photo} alt="" width={960} height={1200} loading="lazy" />
+                </li>
+              ))}
+            </ul>
           ) : null}
         </section>
 
@@ -125,22 +137,57 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
             </section>
           </>
         ) : (
-          <section className="section field-white round-top">
-            <div className="wrap prose">
-              <h2 className="h2">Rien de {b.nom} dans le plan de cette semaine</h2>
-              <p>
-                Les soupers {semaine.label} sont montés avec les rabais d'autres bannières. On publie une nouvelle
-                sélection chaque jeudi : {b.nom}, du groupe {b.groupe}, revient dès que sa circulaire offre de vrais
-                rabais.
-              </p>
-              <p>
-                <Link href={`/semaine/${semaine.slug}`} className="link">
-                  Voir les soupers de la semaine
-                </Link>
-              </p>
+          <section className="section field-white round-top" aria-labelledby="soupers">
+            <div className="wrap">
+              <div className="section__head">
+                <h2 id="soupers" className="h2">
+                  Rien de {b.nom} dans le plan de cette semaine
+                </h2>
+                <p className="lead">
+                  Les soupers {semaine.label} sont montés avec les rabais d'autres bannières. {b.nom}, du groupe{" "}
+                  {b.groupe}, revient dès que sa circulaire offre de vrais rabais. Voici quand même ce qu'on mange
+                  cette semaine.
+                </p>
+              </div>
+              <ul className="dishes">
+                {semaine.meals.map((meal) => (
+                  <li key={meal.id} className="dishes__item">
+                    <div className="dishes__img">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={meal.photo} alt={meal.alt} width={960} height={1200} loading="lazy" />
+                    </div>
+                    <div className="dishes__body">
+                      <p className="recipe__day">
+                        {meal.day} · {meal.minutes}
+                      </p>
+                      <h3>{meal.name}</h3>
+                      <Price value={prixSouper(meal)} label={`pour ${semaine.people}`} />
+                      <Link href={`/semaine/${semaine.slug}#${meal.id}`} className="link">
+                        Voir la recette
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}
+
+        <section className="section" aria-labelledby="autres" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <h2 id="autres" className="h2" style={{ fontSize: "1.7rem" }}>
+              Les rabais des autres épiceries
+            </h2>
+            <div className="storelinks">
+              {autres.map((x) => (
+                <Link key={x.slug} href={`/epiceries/${x.slug}`} className="chip">
+                  {x.nom}
+                  {utilisees.includes(x.nom) ? " · au menu" : ""}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="section field-butter" aria-labelledby="go">
           <div className="wrap cta">

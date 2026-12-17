@@ -431,19 +431,21 @@ p {
   border-radius: 999px;
   border: 0;
   background: #fff;
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 25%, transparent);
   font: 600 1rem var(--sans);
   color: var(--ink);
   cursor: pointer;
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.chip:hover {
+.field-white .chip,
+.gr .chip {
   background: var(--paper-2);
+}
+.chip:hover {
+  background: var(--butter);
 }
 .chip[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
-  box-shadow: none;
 }
 .tag {
   display: inline-block;
@@ -460,6 +462,75 @@ p {
 .tn {
   display: grid;
   gap: 1.5rem;
+}
+.tn__pick {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+}
+.tnp {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tnp__shot {
+  display: block;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.tnp__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  transition: opacity 0.25s var(--ease);
+}
+.tnp:hover .tnp__shot img,
+.tnp[aria-pressed="true"] .tnp__shot img {
+  opacity: 1;
+}
+.tnp[aria-pressed="true"] .tnp__shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  background: var(--tomato);
+}
+.tnp__day {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.tnp[aria-pressed="true"] .tnp__day {
+  color: var(--tomato);
+}
+.tnp__name {
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+.tnp[aria-pressed="true"] .tnp__name {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .tn__pick {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.6rem;
+  }
+  .tnp {
+    flex: 0 0 40vw;
+    max-width: 11rem;
+  }
 }
 .tn__days {
   display: flex;
@@ -555,12 +626,6 @@ p {
 }
 .steps__item:nth-child(3)::before {
   background: var(--tomato);
-}
-.steps__day {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--tomato);
 }
 .steps__item h3 {
   font-size: 1.6rem;
@@ -715,15 +780,23 @@ p {
   background: var(--paper);
   border-radius: var(--radius-sm);
   padding: 0 1.4rem;
+  transition: background 0.2s var(--ease);
 }
+
 .faq summary {
   cursor: pointer;
   list-style: none;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.25rem;
-  padding: 1.2rem 2rem 1.2rem 0;
+  margin-inline: -1.4rem;
+  padding: 1.2rem 3.4rem 1.2rem 1.4rem;
+  border-radius: var(--radius-sm);
   position: relative;
+  transition: background 0.2s var(--ease);
+}
+.faq summary:hover {
+  background: var(--paper-2);
 }
 .faq summary::-webkit-details-marker {
   display: none;
@@ -731,7 +804,7 @@ p {
 .faq summary::after {
   content: "+";
   position: absolute;
-  right: 0;
+  right: 1.4rem;
   top: 50%;
   transform: translateY(-50%);
   font-family: var(--sans);
@@ -795,8 +868,16 @@ p {
   padding-block: clamp(3rem, 7vw, 6rem);
   scroll-margin-top: 140px;
 }
-.recipe + .recipe {
-  border-top: 2px dashed color-mix(in srgb, var(--ink) 15%, transparent);
+.recipe:nth-of-type(even) {
+  grid-template-columns: 1.1fr 1fr;
+}
+.recipe:nth-of-type(even) .recipe__img {
+  grid-column: 2;
+  grid-row: 1;
+}
+.recipe:nth-of-type(even) .recipe__body {
+  grid-column: 1;
+  grid-row: 1;
 }
 .recipe__img {
   border-radius: var(--radius);
@@ -868,12 +949,18 @@ p {
   color: var(--ink-2);
 }
 @media (max-width: 860px) {
-  .recipe {
+  .recipe,
+  .recipe:nth-of-type(even) {
     grid-template-columns: 1fr;
   }
   .recipe__img {
     position: static;
     aspect-ratio: 4 / 3;
+  }
+  .recipe:nth-of-type(even) .recipe__img,
+  .recipe:nth-of-type(even) .recipe__body {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -931,6 +1018,23 @@ p {
   .gr__price {
     grid-row: 1;
     grid-column: 2;
+  }
+}
+
+/* Questions */
+.faqgrid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.faqgrid__intro {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (max-width: 860px) {
+  .faqgrid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1148,6 +1252,53 @@ p {
   gap: 1rem clamp(1.5rem, 4vw, 3rem);
   align-items: center;
 }
+.herostrip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 2.4rem 0 0;
+  padding: 0;
+}
+.herostrip li {
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.herostrip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  .herostrip {
+    gap: 0.4rem;
+  }
+}
+.weeks__shots {
+  grid-column: 1 / -1;
+  order: -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.weeks__shots li {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.weeks__shots img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .weeks__body {
   display: grid;
   gap: 0.6rem;
@@ -1163,13 +1314,8 @@ p {
   gap: 0.75rem;
   justify-items: start;
 }
-.weeks__current {
-  background: var(--butter);
-  border-radius: 999px;
-  padding: 0.2rem 0.8rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  justify-self: start;
+.weeks__item--now {
+  background: var(--blush);
 }
 @media (max-width: 760px) {
   .weeks__item {
@@ -1247,6 +1393,47 @@ p {
     transform: translateY(18px);
   }
 }
+@keyframes lift {
+  from {
+    transform: translateY(22px);
+  }
+}
+/* Entrée des sections, liée au défilement. Le mouvement ne touche QUE la position :
+   jamais l'opacité, pour qu'aucun contenu ne soit invisible hors défilement
+   (capture pleine page, impression, robot d'indexation). Sans prise en charge,
+   rien ne bouge et rien n'est caché. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section__head,
+    .tn__card,
+    .steps__item,
+    .bill > *,
+    .plan,
+    .faq details,
+    .recipe__img,
+    .recipe__body,
+    .dishes__item,
+    .weeks__item,
+    .weeknav__item,
+    .gr__list,
+    .cta > * {
+      animation: lift 0.6s var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .steps__item:nth-child(2),
+    .plan:nth-child(2),
+    .dishes__item:nth-child(2) {
+      animation-range: entry 4% entry 62%;
+    }
+    .steps__item:nth-child(3),
+    .plan:nth-child(3),
+    .dishes__item:nth-child(3) {
+      animation-range: entry 8% entry 70%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1268,6 +1455,8 @@ p {
 .plans > *,
 .weeks__item > *,
 .weeknav > *,
-.dishes > * {
+.dishes > *,
+.faqgrid > *,
+.tn > * {
   min-width: 0;
 }

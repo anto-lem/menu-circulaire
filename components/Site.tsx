@@ -130,15 +130,14 @@ export function Price({ value, label }: { value: number; label?: string }) {
 
 export function Steps() {
   const s = [
-    { d: "Mardi", t: "On lit la circulaire", p: "Maxi, Super C, IGA, Metro et Provigo publient leurs rabais. On garde les vrais." },
-    { d: "Mercredi", t: "On monte tes soupers", p: "Selon ton foyer, ton épicerie, tes allergies et ton temps le soir." },
-    { d: "Jeudi", t: "Tu reçois ton plan", p: "Recettes simples, liste par magasin, coût total. Les rabais tiennent jusqu'au mercredi suivant." },
+    { d: "Mardi", t: "Mardi, on lit la circulaire", p: "Maxi, Super C, IGA, Metro et Provigo publient leurs rabais. On garde les vrais." },
+    { d: "Mercredi", t: "Mercredi, on monte tes soupers", p: "Selon ton foyer, ton épicerie, tes allergies et ton temps le soir." },
+    { d: "Jeudi", t: "Jeudi, tu reçois ton plan", p: "Recettes simples, liste par magasin, coût total. Les rabais tiennent jusqu'au mercredi suivant." },
   ];
   return (
     <ol className="steps">
       {s.map((x) => (
         <li key={x.d} className="steps__item">
-          <span className="steps__day">{x.d}</span>
           <h3>{x.t}</h3>
           <p>{x.p}</p>
         </li>

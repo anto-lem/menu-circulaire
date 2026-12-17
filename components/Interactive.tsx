@@ -94,7 +94,7 @@ export function Tonight({ semaine }: { semaine: Semaine }) {
 
   return (
     <div className="tn">
-      <div className="tn__days" role="group" aria-label="Choisis un soir">
+      <div className="tn__pick" role="group" aria-label="Choisis un soir">
         {meals.map((x, idx) => (
           <button
             key={x.id}
@@ -102,12 +102,17 @@ export function Tonight({ semaine }: { semaine: Semaine }) {
               refs.current[idx] = el;
             }}
             type="button"
-            className="chip"
+            className="tnp"
             aria-pressed={idx === i}
             onClick={() => setI(idx)}
             onKeyDown={(e) => onKey(e, idx)}
           >
-            {x.day}
+            <span className="tnp__shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.photo} alt="" width={960} height={1200} loading="lazy" />
+            </span>
+            <span className="tnp__day">{x.day}</span>
+            <span className="tnp__name">{x.short}</span>
           </button>
         ))}
       </div>

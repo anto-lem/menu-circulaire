@@ -48,11 +48,14 @@ export default function How() {
           </div>
         </section>
         <section className="section field-white" aria-labelledby="questions">
-          <div className="wrap">
-            <div className="section__head">
+          <div className="wrap faqgrid">
+            <div className="faqgrid__intro">
               <h2 id="questions" className="h2">
                 Tes questions
               </h2>
+              <p className="lead">
+                Une question qui n'est pas là? Écris-nous, on répond et on l'ajoute.
+              </p>
             </div>
             <div className="faq">
               {faq.map((f) => (

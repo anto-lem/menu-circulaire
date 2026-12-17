@@ -33,10 +33,20 @@ export default function Semaines() {
           <div className="wrap">
             <ul className="weeks">
               {semaines.map((s) => (
-                <li key={s.slug} className="weeks__item">
+                <li key={s.slug} className={`weeks__item${s.slug === courante.slug ? " weeks__item--now" : ""}`}>
+                  <ul className="weeks__shots">
+                    {s.meals.map((m) => (
+                      <li key={m.id}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={m.photo} alt="" width={960} height={1200} loading="lazy" />
+                      </li>
+                    ))}
+                  </ul>
                   <div className="weeks__body">
-                    {s.slug === courante.slug ? <span className="weeks__current">Semaine en cours</span> : null}
-                    <h2 className="weeks__name">Semaine {s.label}</h2>
+                    <h2 className="weeks__name">
+                      {s.slug === courante.slug ? "Semaine en cours · " : "Semaine "}
+                      {s.label}
+                    </h2>
                     <p className="weeks__meals">{s.meals.map((m) => m.short).join(" · ")}</p>
                   </div>
                   <div className="weeks__side">
