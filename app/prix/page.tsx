@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Site";
 import { plans } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Prix et forfaits",
   description:
     "Menu public gratuit chaque jeudi. Plan personnalisé Essentiel à 35 $ par an, ou Sur mesure pour les régimes et les allergies.",
-};
+  path: "/prix",
+});
 
 export default function Prix() {
   return (

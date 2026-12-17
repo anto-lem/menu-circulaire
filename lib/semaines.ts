@@ -131,6 +131,13 @@ export function soupersAvecBanniere(semaine: Semaine, nom: Banniere): { meal: Me
     .filter((x) => x.lines.length > 0);
 }
 
+/** « Maxi, Super C et IGA » */
+export function listeFr(noms: string[]): string {
+  if (noms.length === 0) return "";
+  if (noms.length === 1) return noms[0];
+  return `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
+}
+
 function arrondi(v: number): number {
   return Math.round(v * 100) / 100;
 }

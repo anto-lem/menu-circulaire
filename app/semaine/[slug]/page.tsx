@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { Footer, Header, Price, WeekNav } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
 import { money, site } from "@/lib/data";
+import { filAriane, pageMeta } from "@/lib/seo";
 import {
   bannieres,
   coutParPortion,
+  listeFr,
   prixSouper,
   semaineParSlug,
   totalSemaine,
@@ -24,13 +26,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const semaine = semaineParSlug(slug);
   if (!semaine) return {};
-  const bannieres = totauxParBanniere(semaine)
-    .map((b) => b.nom)
-    .join(", ");
-  return {
+  const bannieresUtilisees = listeFr(totauxParBanniere(semaine).map((b) => b.nom));
+  return pageMeta({
     title: `Idées de soupers ${semaine.label} avec les rabais`,
-    description: `${semaine.meals.length} soupers pour ${semaine.people} à ${money(totalSemaine(semaine))} au total, montés avec les rabais de ${bannieres}, ${semaine.label}.`,
-  };
+    description: `${semaine.meals.length} soupers pour ${semaine.people} à ${money(totalSemaine(semaine))} au total, montés avec les rabais de ${bannieresUtilisees}, ${semaine.label}.`,
+    path: `/semaine/${semaine.slug}`,
+  });
 }
 
 export default async function Week({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,7 +42,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
   const meals = semaine.meals;
   const total = totalSemaine(semaine);
 
-  const jsonLd = meals.map((m) => ({
+  const jsonLd: unknown[] = meals.map((m) => ({
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: m.name,
@@ -51,6 +52,13 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
     recipeInstructions: m.steps.map((s) => ({ "@type": "HowToStep", text: s })),
     estimatedCost: { "@type": "MonetaryAmount", currency: "CAD", value: prixSouper(m).toFixed(2) },
   }));
+
+  jsonLd.push(
+    filAriane([
+      { name: "Les semaines", path: "/semaines" },
+      { name: `Semaine ${semaine.label}`, path: `/semaine/${semaine.slug}` },
+    ]),
+  );
 
   return (
     <>

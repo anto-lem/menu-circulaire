@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { Legal } from "@/components/Legal";
 import { site } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Conditions d'utilisation" };
+export const metadata: Metadata = pageMeta({
+  title: "Conditions d'utilisation",
+  description:
+    "Les conditions du service Menus Circulaire : plans de soupers, abonnements, renouvellement et responsabilité.",
+  path: "/conditions",
+});
 
 export default function Page() {
   return (

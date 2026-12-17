@@ -3,13 +3,15 @@ import Link from "next/link";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
 import { money } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 import { coutParPortion, semaineCourante, totalSemaine, toutesLesSemaines } from "@/lib/semaines";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Toutes les semaines de menus publiées",
   description:
     "Chaque semaine de soupers déjà publiée, de la plus récente à la plus ancienne, avec le coût total et le coût par portion.",
-};
+  path: "/semaines",
+});
 
 export default function Semaines() {
   const semaines = toutesLesSemaines();

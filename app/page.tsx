@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header, Price, Steps } from "@/components/Site";
 import { EmailForm, Tonight } from "@/components/Interactive";
 import { faq, money, plans } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 import { coutParPortion, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
+
+export const metadata: Metadata = pageMeta({
+  title: "Menus Circulaire · Soupers de la semaine avec les rabais de la circulaire",
+  description:
+    "Chaque jeudi, 5 soupers pas chers montés avec les rabais de Maxi, Super C, IGA, Metro et Provigo. Recettes simples, liste d'épicerie par magasin et coût total.",
+  path: "/",
+  absolu: true,
+});
 
 export default function Home() {
   const semaine = semaineCourante();

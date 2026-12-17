@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
 import { money } from "@/lib/data";
+import { filAriane, pageMeta } from "@/lib/seo";
 import {
   banniereParSlug,
   bannieres,
@@ -24,10 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ banniere:
   const b = banniereParSlug(banniere);
   if (!b) return {};
   const semaine = semaineCourante();
-  return {
+  return pageMeta({
     title: `Soupers avec les rabais de ${b.nom} cette semaine`,
     description: `Les rabais de ${b.nom} utilisés dans nos soupers ${semaine.label}, les recettes qui en profitent et le coût de ton épicerie.`,
-  };
+    path: `/epiceries/${b.slug}`,
+  });
 }
 
 export default async function Epicerie({ params }: { params: Promise<{ banniere: string }> }) {
@@ -39,6 +41,8 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
   const soupers = soupersAvecBanniere(semaine, b.nom);
   const total = totalBanniere(semaine, b.nom);
   const lignes = soupers.flatMap((s) => s.lines.map((l) => ({ ...l, day: s.meal.day })));
+
+  const jsonLd = filAriane([{ name: `Rabais de ${b.nom}`, path: `/epiceries/${b.slug}` }]);
 
   return (
     <>
@@ -146,6 +150,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
         </section>
       </main>
       <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

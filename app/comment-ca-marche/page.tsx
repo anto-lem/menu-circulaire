@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Footer, Header, Steps } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
 import { faq } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Comment on transforme la circulaire en soupers",
   description:
     "Le mardi, on lit les circulaires. Le jeudi, tu reçois 5 soupers adaptés à ton foyer, avec la liste d'épicerie par magasin.",
-};
+  path: "/comment-ca-marche",
+});
 
 export default function How() {
   const jsonLd = {

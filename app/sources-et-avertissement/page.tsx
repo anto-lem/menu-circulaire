@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Legal } from "@/components/Legal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sources et avertissement",
   description: "D'où viennent les prix de Menus Circulaire, et ce qu'il faut vérifier en magasin.",
-};
+  path: "/sources-et-avertissement",
+});
 
 export default function Page() {
   return (

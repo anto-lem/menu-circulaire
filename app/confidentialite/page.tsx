@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { Legal } from "@/components/Legal";
 import { site } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Politique de confidentialité" };
+export const metadata: Metadata = pageMeta({
+  title: "Politique de confidentialité",
+  description:
+    "Ce que Menus Circulaire recueille, pourquoi, où c'est conservé et comment faire supprimer tes renseignements.",
+  path: "/confidentialite",
+});
 
 export default function Page() {
   return (
