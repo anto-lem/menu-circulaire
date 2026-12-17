@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header, Price, Steps } from "@/components/Site";
 import { EmailForm, Tonight } from "@/components/Interactive";
+import ScrollExpand from "@/components/hx/ScrollExpand";
+import CapsuleStack from "@/components/hx/CapsuleStack";
+import LightRays from "@/components/hx/LightRays";
 import { faq, money, plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
-import { coutParPortion, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
+import { coutParPortion, prixSouper, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
 
 export const metadata: Metadata = pageMeta({
   title: "Menus Circulaire · Soupers de la semaine avec les rabais de la circulaire",
@@ -18,6 +21,13 @@ export default function Home() {
   const semaine = semaineCourante();
   const total = totalSemaine(semaine);
   const stores = totauxParBanniere(semaine);
+  const apercu = semaine.meals.slice(0, 4).map((m) => ({
+    src: m.photo,
+    alt: m.alt,
+    title: `${m.day} : ${m.short.toLowerCase()}`,
+    text: `${m.name}. ${money(prixSouper(m))} pour ${semaine.people}.`,
+  }));
+  const vedette = semaine.meals.find((m) => m.id === "jeudi") ?? semaine.meals[0];
 
   return (
     <>
@@ -36,18 +46,8 @@ export default function Home() {
               </div>
             </div>
             <div className="hero__media rise-3">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/assets/world/scene-01-poster.webp"
-                aria-label="Un comptoir de cuisine rempli d'épicerie qui se vide souper après souper"
-              >
-                <source src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
-                <source src="/assets/world/scene-01.mp4" type="video/mp4" />
-              </video>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={vedette.photo} alt={vedette.alt} width={960} height={1200} fetchPriority="high" />
               <div className="hero__note">
                 <p>
                   {semaine.meals.length} soupers pour {semaine.people}
@@ -59,6 +59,10 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="expand" aria-label="Le comptoir de la semaine">
+          <ScrollExpand />
         </section>
 
         <section className="section field-white round-top" aria-labelledby="ce-soir">
@@ -87,6 +91,16 @@ export default function Home() {
               </Link>
             </p>
           </div>
+        </section>
+
+        <section className="capsule" aria-labelledby="apercu">
+          <div className="wrap section__head capsule__head">
+            <h2 id="apercu" className="h2">
+              Un aperçu de la semaine
+            </h2>
+            <p className="lead">Quatre des cinq soupers, avec ce qu'ils coûtent pour {semaine.people}.</p>
+          </div>
+          <CapsuleStack cards={apercu} label="Aperçu de la semaine : quatre soupers qui s'empilent pendant le défilement" />
         </section>
 
         <section className="section field-blush" aria-labelledby="facture">
@@ -171,7 +185,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section field-butter" aria-labelledby="go">
+        <section className="section field-butter cta-light" aria-labelledby="go">
+          <div className="cta-light__bg" aria-hidden="true">
+            <LightRays />
+          </div>
           <div className="wrap cta">
             <h2 id="go" className="h2">
               Ton premier plan arrive jeudi.

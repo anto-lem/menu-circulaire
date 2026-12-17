@@ -1460,3 +1460,28 @@ p {
 .tn > * {
   min-width: 0;
 }
+
+/* Effets HorizonX (accueil) */
+.expand {
+  background: var(--paper);
+}
+.capsule {
+  background: var(--paper);
+  padding-top: clamp(4.5rem, 10vw, 8.5rem);
+}
+.capsule__head {
+  margin-bottom: 0;
+}
+.cta-light {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-light__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.cta-light .wrap {
+  position: relative;
+}
