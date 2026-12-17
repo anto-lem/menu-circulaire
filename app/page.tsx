@@ -183,6 +183,11 @@ export default function Home() {
                   D'où viennent les prix
                 </Link>
               </p>
+              <p>
+                <Link href="/blogue" className="link">
+                  Nos guides pour économiser sur l'épicerie
+                </Link>
+              </p>
             </div>
             <div className="faq">
               {faq.map((f) => (

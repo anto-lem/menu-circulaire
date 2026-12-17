@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     images: ["/assets/cover.jpg"],
   },
   icons: { icon: "/assets/favicon.svg" },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -29,7 +31,32 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr-CA">
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: site.name,
+                url: site.url,
+                logo: `${site.url}/assets/favicon.svg`,
+                email: site.email,
+                areaServed: { "@type": "AdministrativeArea", name: "Québec" },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: site.name,
+                url: site.url,
+                inLanguage: "fr-CA",
+              },
+            ]),
+          }}
+        />
+      </body>
     </html>
   );
 }

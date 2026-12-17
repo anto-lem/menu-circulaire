@@ -59,6 +59,11 @@ export default function How() {
                 D'où viennent les prix
               </Link>
             </p>
+            <p>
+              <Link href="/blogue/planifier-soupers-semaine-circulaire" className="link">
+                Notre méthode pour planifier tes soupers avec la circulaire
+              </Link>
+            </p>
           </div>
         </section>
         <section className="section field-white" aria-labelledby="questions">

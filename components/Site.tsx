@@ -6,6 +6,7 @@ const nav = [
   { href: "/semaine", label: "Cette semaine", key: "semaine" },
   { href: "/comment-ca-marche", label: "Comment ça marche", key: "comment" },
   { href: "/prix", label: "Prix", key: "prix" },
+  { href: "/blogue", label: "Blogue", key: "blogue" },
 ];
 
 export function Header({ current }: { current?: string }) {
@@ -51,6 +52,7 @@ export function Footer() {
             <Link href="/semaines">Toutes les semaines</Link>
             <Link href="/comment-ca-marche">Comment ça marche</Link>
             <Link href="/prix">Prix</Link>
+            <Link href="/blogue">Blogue</Link>
             <Link href="/inscription">Inscription</Link>
           </nav>
           <nav aria-label="Informations" className="ft__links">

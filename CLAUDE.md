@@ -61,3 +61,19 @@ Groupes : Sobeys (IGA, Tradition, Bonichoix), Loblaw (Maxi, Provigo), Metro inc.
 - Petites modifications, un commit par sujet, message en français.
 - `npx tsc --noEmit` et `npm run build` doivent passer avant chaque push.
 - Ne jamais committer de secrets (`.env*` est ignoré).
+
+## Blogue
+
+- Les articles vivent dans `content/blogue/` : un fichier par article, importé dans `content/blogue/index.ts`. Le modèle est dans `lib/blogue.ts`.
+- Champs : `title` (titre SEO, 60 caractères environ), `h1` (titre affiché, 2 lignes maximum sur téléphone, environ 40 caractères), `description` (150 caractères), `motCle`, `categorie`, `date`, `minutes`, `image` (une photo de `public/assets/plats/`, qui a ses versions `-480.webp` et `-960.webp`), `chapeau`, `blocs`, `faq`, `lies`.
+- Dans le texte : `**gras**` et `[libellé](/chemin)`. Mettre au moins 2 liens internes par article (une page de semaine, une page d'épicerie ou un autre article).
+- Le bloc `{ t: "semaine" }` affiche les soupers de la semaine en cours : l'article se met à jour seul chaque jeudi.
+- La page, le sitemap, le JSON-LD `BlogPosting`, `BreadcrumbList` et `FAQPage` se génèrent seuls.
+- Mêmes règles de contenu que le reste du site : aucune statistique ni citation inventée, faits vérifiables ou formulés avec prudence, aucune promesse santé.
+- Rythme visé : un article par semaine, sur une intention de recherche précise (ex. « idées souper pas cher », « menu semaine famille », « rabais Maxi cette semaine »).
+
+## Images et performance
+
+- Toute nouvelle photo de plat : JPEG 960 x 1200 qualité 74, plus deux versions WebP `-480.webp` et `-960.webp` (même nom). Utiliser `srcSet` sur les images du haut de page.
+- Les effets HorizonX sont dans `components/hx/`. Ceux sous la ligne de flottaison passent par `components/hx/Lazy.tsx`, la lumière WebGL par `LightRaysLazy`. Leurs hauteurs sont réservées dans `globals.css` : les garder à jour si on change un effet.
+- Pas d'animation d'entrée (`rise`) sur le titre ou l'image principale d'une page : ça retarde l'affichage mesuré par Google.

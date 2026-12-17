@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
 import CapsuleStack from "@/components/hx/CapsuleStack";
@@ -45,7 +44,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
   const total = totalBanniere(semaine, b.nom);
   const lignes = soupers.flatMap((s) => s.lines.map((l) => ({ ...l, day: s.meal.day })));
 
-  if (soupers.length > 1) preload(soupers[0].meal.photo, { as: "image", fetchPriority: "high" });
+  const vedette = soupers[0]?.meal;
   const jsonLd = filAriane([{ name: `Rabais de ${b.nom}`, path: `/epiceries/${b.slug}` }]);
   const utilisees = totauxParBanniere(semaine).map((x) => x.nom);
   const autres = bannieres.filter((x) => x.nom !== b.nom);
@@ -54,42 +53,40 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
     <>
       <Header />
       <main id="contenu">
-        <section className="wrap week-hero">
-          <h1 className="h1">Soupers avec les rabais de {b.nom}</h1>
-          <p className="lead rise-2">
-            {lignes.length > 0
-              ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${semaine.endLabel}.`
-              : `Cette semaine, ${semaine.label}, nos soupers n'utilisent aucun rabais de ${b.nom}.`}
-          </p>
-          {total > 0 ? (
-            <div className="rise-3">
-              <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} />
+        <section className="hero hero--store">
+          <div className="wrap hero__grid">
+            <div className="hero__text">
+              <h1 className="h1">Soupers avec les rabais de {b.nom}</h1>
+              <p className="lead">
+                {lignes.length > 0
+                  ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${semaine.endLabel}.`
+                  : `Cette semaine, ${semaine.label}, nos soupers n'utilisent aucun rabais de ${b.nom}.`}
+              </p>
+              {total > 0 ? <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} /> : null}
             </div>
-          ) : null}
-          {soupers.length === 1 ? (
-            <ul className="herostrip rise-3">
-              {soupers.map(({ meal }) => (
-                <li key={meal.id}>
-                  <img src={meal.photo} alt="" width={960} height={1200} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          ) : null}
+            {vedette ? (
+              <div className="hero__media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={vedette.photo}
+                  srcSet={`${vedette.photo.replace(".jpg", "-480.webp")} 480w, ${vedette.photo.replace(".jpg", "-960.webp")} 960w`}
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                  alt={vedette.alt}
+                  width={960}
+                  height={1200}
+                  fetchPriority="high"
+                />
+                <div className="hero__note">
+                  <p>
+                    {vedette.day} : {vedette.short.toLowerCase()}
+                    <small>Avec les rabais de {b.nom}</small>
+                  </p>
+                </div>
+              </div>
+            ) : null}
+          </div>
         </section>
 
-        {soupers.length > 1 ? (
-          <section className="capsule capsule--tight" aria-label={`Les soupers qui profitent des rabais de ${b.nom}`}>
-            <CapsuleStack
-              cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
-                src: meal.photo,
-                alt: meal.alt,
-                title: `${meal.day} : ${meal.short.toLowerCase()}`,
-                text: `${lines.map((l) => l.item.split(",")[0]).join(" · ")}, en rabais chez ${b.nom}.`,
-              }))}
-              label={`Les soupers qui profitent des rabais de ${b.nom}`}
-            />
-          </section>
-        ) : null}
 
         {lignes.length > 0 ? (
           <>
@@ -119,6 +116,24 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
                 </p>
               </div>
             </section>
+            {soupers.length > 1 ? (
+              <section className="capsule" aria-labelledby="soupers-banniere">
+                <div className="wrap section__head capsule__head">
+                  <h2 id="soupers-banniere" className="h2">
+                    La semaine chez {b.nom}, en images
+                  </h2>
+                </div>
+                <CapsuleStack
+                  cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
+                    src: meal.photo,
+                    alt: meal.alt,
+                    title: `${meal.day} : ${meal.short.toLowerCase()}`,
+                    text: `${lines.map((l) => l.item.split(",")[0]).join(" · ")}, en rabais chez ${b.nom}.`,
+                  }))}
+                  label={`Les soupers qui profitent des rabais de ${b.nom}`}
+                />
+              </section>
+            ) : null}
 
             <section className="section" aria-labelledby="soupers">
               <div className="wrap">
