@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { meals, money, week, type Store } from "@/lib/data";
+import { money } from "@/lib/data";
+import {
+  coutParPortion,
+  lignesAchetees,
+  prixSouper,
+  totalSemaine,
+  totauxParBanniere,
+  type Banniere,
+  type Semaine,
+} from "@/lib/semaines";
 import { Price } from "./Site";
 
 export function EmailForm({ source, dark = false }: { source: string; dark?: boolean }) {
@@ -67,7 +76,8 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
   );
 }
 
-export function Tonight() {
+export function Tonight({ semaine }: { semaine: Semaine }) {
+  const meals = semaine.meals;
   const [i, setI] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const m = meals[i];
@@ -111,18 +121,18 @@ export function Tonight() {
             {m.day} · {m.minutes}
           </p>
           <h3 className="tn__name">{m.name}</h3>
-          <Price value={m.price} label="pour 4" />
+          <Price value={prixSouper(m)} label={`pour ${semaine.people}`} />
           <ul className="tn__lines">
             {m.lines
-              .filter((l) => l.store)
+              .filter((l) => l.banniere)
               .map((l) => (
                 <li key={l.item}>
                   <span>{l.item}</span>
-                  <span className="tag">{l.store}</span>
+                  <span className="tag">{l.banniere}</span>
                 </li>
               ))}
           </ul>
-          <Link href={`/semaine/${week.slug}#${m.id}`} className="link">
+          <Link href={`/semaine/${semaine.slug}#${m.id}`} className="link">
             Voir la recette
           </Link>
         </div>
@@ -131,39 +141,44 @@ export function Tonight() {
   );
 }
 
-export function Grocery() {
-  const [sel, setSel] = useState<Store | null>(null);
-  const lines = meals.flatMap((m) => m.lines.filter((l) => l.store).map((l) => ({ ...l, day: m.day })));
-  const total = sel ? week.stores.find((s) => s.name === sel)?.total ?? 0 : week.total;
+export function Grocery({ semaine }: { semaine: Semaine }) {
+  const [sel, setSel] = useState<Banniere | null>(null);
+  const lines = lignesAchetees(semaine);
+  const totaux = totauxParBanniere(semaine);
+  const total = sel ? totaux.find((s) => s.nom === sel)?.total ?? 0 : totalSemaine(semaine);
   return (
     <div className="gr">
       <div className="gr__stores" role="group" aria-label="Filtrer par épicerie">
         <button type="button" className="chip" aria-pressed={sel === null} onClick={() => setSel(null)}>
           Tout
         </button>
-        {week.stores.map((s) => (
+        {totaux.map((s) => (
           <button
-            key={s.name}
+            key={s.nom}
             type="button"
             className="chip"
-            aria-pressed={sel === s.name}
-            onClick={() => setSel(sel === s.name ? null : s.name)}
+            aria-pressed={sel === s.nom}
+            onClick={() => setSel(sel === s.nom ? null : s.nom)}
           >
-            {s.name} · {money(s.total)}
+            {s.nom} · {money(s.total)}
           </button>
         ))}
       </div>
       <ul className="gr__list">
         {lines.map((l) => (
-          <li key={l.item} className={sel && sel !== l.store ? "is-dim" : undefined}>
+          <li key={l.item} className={sel && sel !== l.banniere ? "is-dim" : undefined}>
             <span className="gr__item">{l.item}</span>
-            <span className="tag">{l.store}</span>
+            <span className="tag">{l.banniere}</span>
             <span className="gr__price">{money(l.price)}</span>
           </li>
         ))}
       </ul>
       <p className="gr__total" aria-live="polite">
         {sel ? `Chez ${sel}` : "Total de la semaine"} : <strong>{money(total)}</strong>
+      </p>
+      <p className="note">
+        Soit {money(coutParPortion(semaine))} la portion pour {semaine.people} personnes. Prix de la circulaire, taxes
+        en sus : le prix en magasin a le dernier mot.
       </p>
     </div>
   );

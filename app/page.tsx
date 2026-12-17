@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { Footer, Header, Price, Steps } from "@/components/Site";
 import { EmailForm, Tonight } from "@/components/Interactive";
-import { faq, money, plans, week } from "@/lib/data";
+import { faq, money, plans } from "@/lib/data";
+import { coutParPortion, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
 
 export default function Home() {
+  const semaine = semaineCourante();
+  const total = totalSemaine(semaine);
+  const stores = totauxParBanniere(semaine);
+
   return (
     <>
       <Header />
@@ -12,12 +17,12 @@ export default function Home() {
           <div className="wrap hero__grid">
             <div className="hero__text">
               <p className="hero__tag rise">
-                <b>{money(week.perPortion)}</b> la portion cette semaine
+                <b>{money(coutParPortion(semaine))}</b> la portion cette semaine
               </p>
               <h1 className="h1 rise-2">Tes soupers de la semaine, montés avec les rabais.</h1>
               <p className="lead rise-3">
-                Chaque jeudi, on lit les circulaires de Maxi, Super C et IGA et on t'envoie 5 soupers simples, la
-                liste d'épicerie et le coût total.
+                Chaque jeudi, on lit les circulaires de Maxi, Super C, IGA, Metro et Provigo et on t'envoie 5 soupers
+                simples, la liste d'épicerie et le coût total.
               </p>
               <div className="rise-4">
                 <EmailForm source="accueil" />
@@ -38,10 +43,10 @@ export default function Home() {
               </video>
               <div className="hero__note">
                 <p>
-                  5 soupers pour 4
-                  <small>Semaine {week.label}</small>
+                  {semaine.meals.length} soupers pour {semaine.people}
+                  <small>Semaine {semaine.label}</small>
                 </p>
-                <Price value={week.total} />
+                <Price value={total} />
               </div>
             </div>
           </div>
@@ -55,7 +60,7 @@ export default function Home() {
               </h2>
               <p className="lead">Choisis un soir de la semaine pour voir le souper, ce qu'il coûte et où l'acheter.</p>
             </div>
-            <Tonight />
+            <Tonight semaine={semaine} />
           </div>
         </section>
 
@@ -79,21 +84,21 @@ export default function Home() {
           <div className="wrap bill">
             <div style={{ display: "grid", gap: "1.25rem" }}>
               <h2 id="facture" className="h2">
-                La facture de la semaine, pour 4 personnes
+                La facture de la semaine, pour {semaine.people} personnes
               </h2>
               <div className="bill__big">
-                <Price value={week.total} label="pour 20 portions" />
+                <Price value={total} label={`pour ${semaine.meals.length * semaine.people} portions`} />
               </div>
               <p>
-                <Link href={`/semaine/${week.slug}`} className="link">
+                <Link href={`/semaine/${semaine.slug}`} className="link">
                   Voir les 5 recettes et la liste
                 </Link>
               </p>
             </div>
             <div className="bill__stores">
-              {week.stores.map((s) => (
-                <p key={s.name} className="bill__store">
-                  <span>{s.name}</span>
+              {stores.map((s) => (
+                <p key={s.nom} className="bill__store">
+                  <span>{s.nom}</span>
                   <span>{money(s.total)}</span>
                 </p>
               ))}

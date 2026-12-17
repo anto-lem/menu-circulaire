@@ -2,32 +2,52 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
-import { meals, money, site, week } from "@/lib/data";
+import { money, site } from "@/lib/data";
+import {
+  coutParPortion,
+  prixSouper,
+  semaineParSlug,
+  totalSemaine,
+  totauxParBanniere,
+  toutesLesSemaines,
+} from "@/lib/semaines";
 
 export function generateStaticParams() {
-  return [{ slug: week.slug }];
+  return toutesLesSemaines().map((s) => ({ slug: s.slug }));
 }
 
 export const dynamicParams = false;
 
-export const metadata: Metadata = {
-  title: `Idées de soupers ${week.label} avec les rabais`,
-  description: `5 soupers pour 4 à ${money(week.total)} au total, montés avec les rabais de Maxi, Super C et IGA, ${week.label}.`,
-};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const semaine = semaineParSlug(slug);
+  if (!semaine) return {};
+  const bannieres = totauxParBanniere(semaine)
+    .map((b) => b.nom)
+    .join(", ");
+  return {
+    title: `Idées de soupers ${semaine.label} avec les rabais`,
+    description: `${semaine.meals.length} soupers pour ${semaine.people} à ${money(totalSemaine(semaine))} au total, montés avec les rabais de ${bannieres}, ${semaine.label}.`,
+  };
+}
 
 export default async function Week({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (slug !== week.slug) notFound();
+  const semaine = semaineParSlug(slug);
+  if (!semaine) notFound();
+
+  const meals = semaine.meals;
+  const total = totalSemaine(semaine);
 
   const jsonLd = meals.map((m) => ({
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: m.name,
     image: `${site.url}${m.photo}`,
-    recipeYield: `${week.people} portions`,
+    recipeYield: `${semaine.people} portions`,
     recipeIngredient: [...m.lines.map((l) => l.item), ...m.pantry],
     recipeInstructions: m.steps.map((s) => ({ "@type": "HowToStep", text: s })),
-    estimatedCost: { "@type": "MonetaryAmount", currency: "CAD", value: m.price.toFixed(2) },
+    estimatedCost: { "@type": "MonetaryAmount", currency: "CAD", value: prixSouper(m).toFixed(2) },
   }));
 
   return (
@@ -35,13 +55,13 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
       <Header current="semaine" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Idées de soupers {week.label}</h1>
+          <h1 className="h1 rise">Idées de soupers {semaine.label}</h1>
           <p className="lead rise-2">
-            5 soupers pour {week.people} personnes, montés avec les rabais de la circulaire. Prix valides jusqu'au
-            mercredi 23 décembre.
+            {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Prix
+            valides jusqu'au {semaine.endLabel}.
           </p>
           <div className="rise-3">
-            <Price value={week.total} label={`au total, soit ${money(week.perPortion)} la portion`} />
+            <Price value={total} label={`au total, soit ${money(coutParPortion(semaine))} la portion`} />
           </div>
         </section>
 
@@ -70,14 +90,14 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
                   {m.day} · {m.minutes}
                 </p>
                 <h2>{m.name}</h2>
-                <Price value={m.price} label="pour 4" />
+                <Price value={prixSouper(m)} label={`pour ${semaine.people}`} />
                 <div>
                   <h3>En rabais cette semaine</h3>
                   <ul className="recipe__bill">
                     {m.lines.map((l) => (
                       <li key={l.item}>
                         <span>{l.item}</span>
-                        {l.store ? <span className="tag">{l.store}</span> : <span />}
+                        {l.banniere ? <span className="tag">{l.banniere}</span> : <span />}
                         <span>{l.price ? money(l.price) : "déjà acheté"}</span>
                       </li>
                     ))}
@@ -108,7 +128,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
               </h2>
               <p className="lead">Touche une épicerie pour voir seulement ce que tu achètes là.</p>
             </div>
-            <Grocery />
+            <Grocery semaine={semaine} />
           </div>
         </section>
 

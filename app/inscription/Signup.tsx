@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { EmailForm } from "@/components/Interactive";
-import { week } from "@/lib/data";
+import { semaineCourante } from "@/lib/semaines";
 
 const questions = [
   { k: "foyer", q: "Vous êtes combien à table?", o: ["1", "2", "3 ou 4", "5 et plus"] },
   { k: "soupers", q: "Combien de soupers par semaine?", o: ["3", "5", "7"] },
-  { k: "epicerie", q: "Ton épicerie?", o: ["Maxi", "Super C", "IGA", "Peu importe"] },
+  { k: "epicerie", q: "Ton épicerie?", o: ["Maxi", "Super C", "IGA", "Metro", "Provigo", "Peu importe"] },
   { k: "temps", q: "Le soir, tu as combien de temps?", o: ["20 min", "30 min", "45 min"] },
 ] as const;
 
@@ -61,10 +61,10 @@ export function Signup() {
             Ton premier plan arrive jeudi matin{a.soupers ? `, ${a.soupers} soupers` : ""}
             {a.foyer ? ` pour ${a.foyer}` : ""}
             {a.epicerie && a.epicerie !== "Peu importe" ? `, chez ${a.epicerie}` : ""}. En attendant, la semaine{" "}
-            {week.label} est déjà en ligne.
+            {semaineCourante().label} est déjà en ligne.
           </p>
           <p>
-            <Link href={`/semaine/${week.slug}`} className="btn">
+            <Link href={`/semaine/${semaineCourante().slug}`} className="btn">
               Voir les soupers de cette semaine
             </Link>
           </p>
