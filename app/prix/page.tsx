@@ -17,7 +17,7 @@ export default function Prix() {
       <Header current="prix" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Des forfaits aussi légers que ta facture</h1>
+          <h1 className="h1 rise">Des forfaits légers comme ta facture</h1>
           <p className="lead rise-2">
             Pendant le lancement, le plan personnalisé est offert. Les 500 premiers abonnés gardent ensuite l'Essentiel
             à 29 $ par an.

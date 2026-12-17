@@ -33,7 +33,7 @@ const semaine: Semaine = {
       id: "mardi",
       day: "Mardi",
       short: "Porc moutarde",
-      name: "Côtelettes de porc à la moutarde, choux de Bruxelles",
+      name: "Porc à la moutarde, choux de Bruxelles",
       minutes: "30 min",
       photo: "/assets/plats/mardi.jpg",
       alt: "Côtelettes de porc sauce moutarde dans une poêle, choux de Bruxelles rôtis et purée",

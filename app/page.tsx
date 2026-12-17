@@ -29,7 +29,7 @@ export default function Home() {
               <p className="hero__tag rise">
                 <b>{money(coutParPortion(semaine))}</b> la portion cette semaine
               </p>
-              <h1 className="h1 rise-2">Tes soupers de la semaine, montés avec les rabais.</h1>
+              <h1 className="h1 rise-2">Tes soupers de la semaine, en rabais.</h1>
               <p className="lead rise-3">
                 Chaque jeudi, on lit les circulaires de Maxi, Super C, IGA, Metro et Provigo et on t'envoie 5 soupers
                 simples, la liste d'épicerie et le coût total.
@@ -78,7 +78,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section__head">
               <h2 id="comment" className="h2">
-                La circulaire sort le mardi. Ton plan arrive le jeudi.
+                La circulaire sort mardi. Ton plan arrive jeudi.
               </h2>
             </div>
             <Steps />
@@ -94,7 +94,7 @@ export default function Home() {
           <div className="wrap bill">
             <div style={{ display: "grid", gap: "1.25rem" }}>
               <h2 id="facture" className="h2">
-                La facture de la semaine, pour {semaine.people} personnes
+                La facture de la semaine
               </h2>
               <div className="bill__big">
                 <Price value={total} label={`pour ${semaine.meals.length * semaine.people} portions`} />
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section__head">
               <h2 id="prix" className="h2">
-                Gratuit pour commencer. Moins qu'un café par mois ensuite.
+                Gratuit, puis moins qu'un café par mois.
               </h2>
               <p className="lead">Pendant le lancement, le plan personnalisé est offert. Taxes en sus après.</p>
             </div>

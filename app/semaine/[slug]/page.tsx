@@ -65,7 +65,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
       <Header current="semaine" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Idées de soupers {semaine.label}</h1>
+          <h1 className="h1 h1--data rise">Idées de soupers {semaine.label}</h1>
           <p className="lead rise-2">
             {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Prix
             valides jusqu'au {semaine.endLabel}.
@@ -157,7 +157,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
         <section className="section field-butter" aria-labelledby="go">
           <div className="wrap cta">
             <h2 id="go" className="h2">
-              La semaine prochaine, ajustée à ton foyer.
+              Ton plan, ajusté à ton foyer.
             </h2>
             <EmailForm source="semaine" />
           </div>

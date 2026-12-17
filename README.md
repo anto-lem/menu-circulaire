@@ -25,4 +25,6 @@ Les totaux, le coût par portion et les sous-totaux par bannière sont calculés
 à la main. La page `/semaine/AAAA-MM-JJ`, l'archive `/semaines`, les cinq pages `/epiceries/...`, la redirection
 `/semaine` et le sitemap suivent tout seuls.
 
-Les noms de soupers courts (environ 40 caractères) gardent les titres à deux lignes à 390 px.
+Garde les noms de soupers sous 45 caractères : au-delà, le titre passe à trois lignes à 390 px, ce que le design
+interdit. Le titre de la page de semaine porte `h1--data`, une taille un cran plus petite qui encaisse les libellés
+longs du genre « du 31 décembre au 6 janvier ».
