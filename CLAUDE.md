@@ -1,0 +1,63 @@
+# Menus Circulaire : instructions pour Claude Code
+
+## Le projet
+
+Menus Circulaire (menuscirculaire.ca) transforme les rabais des circulaires d'épicerie du Québec en plans de soupers.
+Chaque jeudi, l'abonné reçoit 5 soupers simples, la liste d'épicerie par magasin et le coût total.
+On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
+
+- Public : familles et personnes au Québec qui veulent manger pour moins cher sans planifier.
+- Concurrents directs : Planepicerie (59,99 $/an, bibliothèque de recettes) et SOSCuisine (dès 13,95 $/mois, axé santé).
+- Notre angle : le plan est décidé pour toi, ajusté à ton foyer et à tes allergies, pour 35 $ par an.
+
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript strict, CSS global dans `app/globals.css` (pas de Tailwind).
+- Polices : Fraunces (titres) et Figtree (texte), via `@fontsource-variable`.
+- Hébergement : Vercel, projet `menuscirculaire` (compte personnel). Chaque push sur `main` déploie en production.
+- Base de données : Postgres Neon via `DATABASE_URL` (variable Vercel). `app/api/inscription/route.ts` crée la table `inscriptions` au besoin. Sans `DATABASE_URL`, l'API répond `stocke: false` et n'enregistre rien.
+
+Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
+
+## Structure
+
+- `lib/data.ts` : la semaine en cours (`week`), les 5 recettes (`meals`), les forfaits (`plans`), la FAQ (`faq`), `money()`.
+- `components/Site.tsx` : Header, Footer, Price, Steps. `components/Interactive.tsx` (client) : EmailForm, Tonight, Grocery. `components/Legal.tsx`.
+- `app/` : accueil, `semaine/[slug]`, `comment-ca-marche`, `prix`, `inscription` (+ `Signup.tsx`), `sources-et-avertissement`, `confidentialite`, `conditions`, `sitemap.ts`, `robots.ts`.
+- `public/assets/plats/` : photos des 5 soupers (960 x 1200, JPEG). `public/assets/world/` : film du comptoir (`scene-01.mp4` 1080p, `scene-01-mobile.mp4`) et affiches `.webp`. `public/assets/cover.jpg` (partage social), `favicon.svg`.
+
+## Règles de contenu (non négociables)
+
+- Français du Québec, tutoiement, phrases courtes. Aucun tiret cadratin (—).
+- Ne jamais inventer de témoignages, de nombre d'abonnés, de statistiques ni de « recommandé par des nutritionnistes ». Pas d'étiquette « Le plus choisi ».
+- Le titre « nutritionniste » est réservé aux membres de l'ODNQ : ne l'utiliser que pour une personne confirmée membre.
+- Allergies : toujours rappeler de lire les étiquettes. Aucune promesse santé ou perte de poids.
+- Prix : en dollars canadiens, « taxes en sus ». Forfaits : Gratuit ; Essentiel 35 $/an ou 11,97 $ aux 3 mois ; Sur mesure 8,99 $/mois ou 79 $/an ; tarif fondateur 29 $/an pour les 500 premiers.
+- Les prix des circulaires sont des faits de la semaine : indiquer la période de validité (jeudi au mercredi) et que le prix en magasin a le dernier mot.
+- Les marques d'épiceries appartiennent à leurs propriétaires : ne pas utiliser leurs logos.
+
+## Règles de design
+
+- Palette (tokens dans `:root`) : papier `--paper` #FBF5EC, encre `--ink` #23201C, tomate `--tomato` #C9461F (action), sauge `--sage` #2F4A3A, beurre `--butter` #F7DC86, rose `--blush` #F3DCCD.
+- Coins arrondis (28 px les médias, boutons en pilule), champs de couleur pleine entre les sections, pas de dégradés, pas d'ombres sur les éléments au repos, pas d'emoji ni d'icônes décoratives.
+- Titres de 2 lignes maximum à toutes les largeurs. Pas de petites étiquettes en majuscules au-dessus des titres. Pas de numérotation 01/02/03.
+- Une seule action principale par écran : « Recevoir mes menus ».
+- Accessibilité : contraste AA, focus visible, cibles de 44 px, `aria-pressed` sur les boutons-choix, `prefers-reduced-motion` respecté.
+- Vérifier chaque page à 390, 768 et 1440 px : aucun débordement horizontal (les enfants de grilles ont `min-width: 0`).
+
+## Épiceries
+
+Lancement : Maxi, Super C, IGA, Metro, Provigo. Ensuite : Walmart, Tigre Géant, Avril. Plus tard : Costco (rabais sur 3 à 4 semaines), marchés régionaux.
+Groupes : Sobeys (IGA, Tradition, Bonichoix), Loblaw (Maxi, Provigo), Metro inc. (Metro, Super C, Adonis).
+
+## SEO
+
+- Une page par semaine : `/semaine/AAAA-MM-JJ` (date du jeudi), avec JSON-LD `Recipe`.
+- À venir : pages par épicerie (`/epiceries/maxi`, circulaire de la semaine par épicerie), pages par intention (repas pas cher, menu de la semaine économique, quoi manger cette semaine), pages par ingrédient, guides (vrais rabais, coût par portion).
+- `/inscription` et `/api/` restent en `noindex` / bloqués dans `robots.ts`. Mettre à jour `sitemap.ts` à chaque nouvelle page.
+
+## Façon de travailler
+
+- Petites modifications, un commit par sujet, message en français.
+- `npx tsc --noEmit` et `npm run build` doivent passer avant chaque push.
+- Ne jamais committer de secrets (`.env*` est ignoré).
