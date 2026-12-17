@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { splitMoney } from "@/lib/data";
+import { semainesVoisines } from "@/lib/semaines";
 
 const nav = [
   { href: "/semaine", label: "Cette semaine", key: "semaine" },
@@ -47,6 +48,7 @@ export function Footer() {
           </div>
           <nav aria-label="Pages du site" className="ft__links">
             <Link href="/semaine">Cette semaine</Link>
+            <Link href="/semaines">Toutes les semaines</Link>
             <Link href="/comment-ca-marche">Comment ça marche</Link>
             <Link href="/prix">Prix</Link>
             <Link href="/inscription">Inscription</Link>
@@ -65,6 +67,46 @@ export function Footer() {
         </p>
       </div>
     </footer>
+  );
+}
+
+export function WeekNav({ slug }: { slug: string }) {
+  const { precedente, suivante } = semainesVoisines(slug);
+  if (!precedente && !suivante) {
+    return (
+      <nav className="wrap weeknav" aria-label="Autres semaines">
+        <Link href="/semaines" className="weeknav__item">
+          <span className="weeknav__dir">Archives</span>
+          <span className="weeknav__name">Toutes les semaines</span>
+        </Link>
+      </nav>
+    );
+  }
+  return (
+    <nav className="wrap weeknav" aria-label="Autres semaines">
+      {precedente ? (
+        <Link href={`/semaine/${precedente.slug}`} className="weeknav__item" rel="prev">
+          <span className="weeknav__dir">Semaine précédente</span>
+          <span className="weeknav__name">{precedente.label}</span>
+        </Link>
+      ) : (
+        <Link href="/semaines" className="weeknav__item">
+          <span className="weeknav__dir">Archives</span>
+          <span className="weeknav__name">Toutes les semaines</span>
+        </Link>
+      )}
+      {suivante ? (
+        <Link href={`/semaine/${suivante.slug}`} className="weeknav__item weeknav__item--next" rel="next">
+          <span className="weeknav__dir">Semaine suivante</span>
+          <span className="weeknav__name">{suivante.label}</span>
+        </Link>
+      ) : (
+        <Link href="/semaines" className="weeknav__item weeknav__item--next">
+          <span className="weeknav__dir">Archives</span>
+          <span className="weeknav__name">Toutes les semaines</span>
+        </Link>
+      )}
+    </nav>
   );
 }
 

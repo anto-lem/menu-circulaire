@@ -1065,6 +1065,98 @@ p {
   }
 }
 
+/* Archives des semaines */
+.weeks {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.weeks__item {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.3rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.weeks__body {
+  display: grid;
+  gap: 0.6rem;
+}
+.weeks__name {
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+}
+.weeks__meals {
+  color: var(--ink-2);
+}
+.weeks__side {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.weeks__current {
+  background: var(--butter);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .weeks__item {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Semaine précédente et suivante */
+.weeknav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.weeknav__item {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+.weeknav__item:hover {
+  background: var(--paper-2);
+}
+.weeknav__item--next {
+  grid-column: 2;
+  justify-items: end;
+  text-align: right;
+}
+.weeknav__dir {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.weeknav__name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .weeknav {
+    grid-template-columns: 1fr;
+  }
+  .weeknav__item--next {
+    grid-column: 1;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
 /* Reveal */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
@@ -1104,6 +1196,8 @@ p {
 .recipe > *,
 .bill > *,
 .cta > *,
-.plans > * {
+.plans > *,
+.weeks__item > *,
+.weeknav > * {
   min-width: 0;
 }

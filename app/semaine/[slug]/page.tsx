@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer, Header, Price } from "@/components/Site";
+import { Footer, Header, Price, WeekNav } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
 import { money, site } from "@/lib/data";
 import {
@@ -131,6 +131,8 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
             <Grocery semaine={semaine} />
           </div>
         </section>
+
+        <WeekNav slug={semaine.slug} />
 
         <section className="section field-butter" aria-labelledby="go">
           <div className="wrap cta">
