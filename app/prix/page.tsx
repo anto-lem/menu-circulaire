@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Footer, Header } from "@/components/Site";
+import { plans } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Prix et forfaits",
+  description:
+    "Menu public gratuit chaque jeudi. Plan personnalisé Essentiel à 35 $ par an, ou Sur mesure pour les régimes et les allergies.",
+};
+
+export default function Prix() {
+  return (
+    <>
+      <Header current="prix" />
+      <main id="contenu">
+        <section className="wrap week-hero">
+          <h1 className="h1 rise">Des forfaits aussi légers que ta facture</h1>
+          <p className="lead rise-2">
+            Pendant le lancement, le plan personnalisé est offert. Les 500 premiers abonnés gardent ensuite l'Essentiel
+            à 29 $ par an.
+          </p>
+        </section>
+        <section className="section" style={{ paddingTop: "1rem" }}>
+          <div className="wrap">
+            <div className="plans">
+              {plans.map((p) => (
+                <article key={p.id} className={`plan${p.featured ? " plan--featured" : ""}`}>
+                  {p.featured ? <span className="plan__badge">Recommandé</span> : null}
+                  <h2 className="plan__name">{p.name}</h2>
+                  <div>
+                    <p className="plan__price">{p.price}</p>
+                    <p className="plan__sub">{p.sub}</p>
+                  </div>
+                  <p>{p.pitch}</p>
+                  <ul>
+                    {p.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                  <Link href="/inscription" className={`btn${p.featured ? "" : " btn--ghost"}`}>
+                    {p.id === "gratuit" ? "Recevoir le menu gratuit" : "Commencer gratuitement"}
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="prose" style={{ marginTop: "3rem" }}>
+              <p>Prix en dollars canadiens, taxes en sus. 14 jours d'essai, annulation en tout temps.</p>
+              <p className="note">
+                Allergies : on retire les aliments que tu nous indiques, mais lis toujours les étiquettes en magasin.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

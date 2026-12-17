@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Footer, Header, Steps } from "@/components/Site";
+import { EmailForm } from "@/components/Interactive";
+import { faq } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Comment on transforme la circulaire en soupers",
+  description:
+    "Le mardi, on lit les circulaires. Le jeudi, tu reçois 5 soupers adaptés à ton foyer, avec la liste d'épicerie par magasin.",
+};
+
+export default function How() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+  return (
+    <>
+      <Header current="comment" />
+      <main id="contenu">
+        <section className="wrap week-hero">
+          <h1 className="h1 rise">Comment on transforme la circulaire en soupers</h1>
+          <p className="lead rise-2">Trois jours, une seule chose à faire de ton côté : aller à l'épicerie avec ta liste.</p>
+        </section>
+        <section className="section field-sage round-top">
+          <div className="wrap">
+            <Steps />
+          </div>
+        </section>
+        <section className="section">
+          <div className="wrap prose">
+            <h2 className="h2">Ce qu'on regarde pour choisir tes soupers</h2>
+            <ul>
+              <li>Les vrais rabais : on compare au prix habituel, pas seulement au pourcentage affiché.</li>
+              <li>Ton foyer : nombre de personnes, nombre de soupers, temps le soir.</li>
+              <li>Tes restrictions : allergies, aliments détestés et, avec Sur mesure, ton régime.</li>
+              <li>Les restes : un sac de patates acheté lundi sert encore mardi et vendredi.</li>
+            </ul>
+            <p>
+              <Link href="/sources-et-avertissement" className="link">
+                D'où viennent les prix
+              </Link>
+            </p>
+          </div>
+        </section>
+        <section className="section field-white" aria-labelledby="questions">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="questions" className="h2">
+                Tes questions
+              </h2>
+            </div>
+            <div className="faq">
+              {faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="section field-butter">
+          <div className="wrap cta">
+            <h2 className="h2">Prêt pour jeudi?</h2>
+            <EmailForm source="comment" />
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
+  );
+}

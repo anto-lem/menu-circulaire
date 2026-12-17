@@ -1,0 +1,163 @@
+import Link from "next/link";
+import { Footer, Header, Price, Steps } from "@/components/Site";
+import { EmailForm, Tonight } from "@/components/Interactive";
+import { faq, money, plans, week } from "@/lib/data";
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main id="contenu">
+        <section className="hero">
+          <div className="wrap hero__grid">
+            <div className="hero__text">
+              <p className="hero__tag rise">
+                <b>{money(week.perPortion)}</b> la portion cette semaine
+              </p>
+              <h1 className="h1 rise-2">Tes soupers de la semaine, montés avec les rabais.</h1>
+              <p className="lead rise-3">
+                Chaque jeudi, on lit les circulaires de Maxi, Super C et IGA et on t'envoie 5 soupers simples, la
+                liste d'épicerie et le coût total.
+              </p>
+              <div className="rise-4">
+                <EmailForm source="accueil" />
+              </div>
+            </div>
+            <div className="hero__media rise-3">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/assets/world/scene-01-poster.webp"
+                aria-label="Un comptoir de cuisine rempli d'épicerie qui se vide souper après souper"
+              >
+                <source src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
+                <source src="/assets/world/scene-01.mp4" type="video/mp4" />
+              </video>
+              <div className="hero__note">
+                <p>
+                  5 soupers pour 4
+                  <small>Semaine {week.label}</small>
+                </p>
+                <Price value={week.total} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section field-white round-top" aria-labelledby="ce-soir">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="ce-soir" className="h2">
+                Qu'est-ce qu'on mange ce soir?
+              </h2>
+              <p className="lead">Choisis un soir de la semaine pour voir le souper, ce qu'il coûte et où l'acheter.</p>
+            </div>
+            <Tonight />
+          </div>
+        </section>
+
+        <section className="section field-sage" aria-labelledby="comment">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="comment" className="h2">
+                La circulaire sort le mardi. Ton plan arrive le jeudi.
+              </h2>
+            </div>
+            <Steps />
+            <p style={{ marginTop: "3rem" }}>
+              <Link href="/comment-ca-marche" className="link" style={{ color: "var(--butter)" }}>
+                Comment ça marche
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="section field-blush" aria-labelledby="facture">
+          <div className="wrap bill">
+            <div style={{ display: "grid", gap: "1.25rem" }}>
+              <h2 id="facture" className="h2">
+                La facture de la semaine, pour 4 personnes
+              </h2>
+              <div className="bill__big">
+                <Price value={week.total} label="pour 20 portions" />
+              </div>
+              <p>
+                <Link href={`/semaine/${week.slug}`} className="link">
+                  Voir les 5 recettes et la liste
+                </Link>
+              </p>
+            </div>
+            <div className="bill__stores">
+              {week.stores.map((s) => (
+                <p key={s.name} className="bill__store">
+                  <span>{s.name}</span>
+                  <span>{money(s.total)}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="prix">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="prix" className="h2">
+                Gratuit pour commencer. Moins qu'un café par mois ensuite.
+              </h2>
+              <p className="lead">Pendant le lancement, le plan personnalisé est offert. Taxes en sus après.</p>
+            </div>
+            <div className="plans">
+              {plans.map((p) => (
+                <article key={p.id} className={`plan${p.featured ? " plan--featured" : ""}`}>
+                  {p.featured ? <span className="plan__badge">Recommandé</span> : null}
+                  <h3 className="plan__name">{p.name}</h3>
+                  <div>
+                    <p className="plan__price">{p.price}</p>
+                    <p className="plan__sub">{p.sub}</p>
+                  </div>
+                  <p>{p.pitch}</p>
+                </article>
+              ))}
+            </div>
+            <p style={{ marginTop: "2rem" }}>
+              <Link href="/prix" className="link">
+                Comparer les forfaits
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="section field-white" aria-labelledby="questions">
+          <div className="wrap">
+            <div className="section__head">
+              <h2 id="questions" className="h2">
+                Tes questions
+              </h2>
+            </div>
+            <div className="faq">
+              {faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section field-butter" aria-labelledby="go">
+          <div className="wrap cta">
+            <h2 id="go" className="h2">
+              Ton premier plan arrive jeudi.
+            </h2>
+            <EmailForm source="accueil-bas" />
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

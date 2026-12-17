@@ -1,0 +1,128 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { EmailForm } from "@/components/Interactive";
+import { week } from "@/lib/data";
+
+const questions = [
+  { k: "foyer", q: "Vous êtes combien à table?", o: ["1", "2", "3 ou 4", "5 et plus"] },
+  { k: "soupers", q: "Combien de soupers par semaine?", o: ["3", "5", "7"] },
+  { k: "epicerie", q: "Ton épicerie?", o: ["Maxi", "Super C", "IGA", "Peu importe"] },
+  { k: "temps", q: "Le soir, tu as combien de temps?", o: ["20 min", "30 min", "45 min"] },
+] as const;
+
+type Key = (typeof questions)[number]["k"];
+
+export function Signup() {
+  const courriel = useSearchParams().get("courriel");
+  const [step, setStep] = useState(0);
+  const [a, setA] = useState<Partial<Record<Key, string>>>({});
+  const [allergies, setAllergies] = useState("");
+  const [sent, setSent] = useState(false);
+
+  if (!courriel) {
+    return (
+      <div className="signup">
+        <h1 className="h1 rise">Tes soupers, chaque jeudi matin</h1>
+        <p className="lead rise-2">Gratuit pendant le lancement. Commence par ton courriel, on te pose ensuite 4 petites questions.</p>
+        <div className="rise-3">
+          <EmailForm source="inscription" />
+        </div>
+      </div>
+    );
+  }
+
+  const done = step >= questions.length;
+  const cur = questions[Math.min(step, questions.length - 1)];
+
+  async function finish() {
+    await fetch("/api/inscription", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ courriel, ...a, allergies: allergies || undefined, reponses: true }),
+    }).catch(() => null);
+    setSent(true);
+  }
+
+  return (
+    <div className="signup">
+      <div className="progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${Math.max(0.04, Math.min(step, questions.length) / questions.length)})` }} />
+      </div>
+      <p role="status" style={{ fontWeight: 600 }}>
+        C'est noté : {courriel}
+      </p>
+      {sent ? (
+        <div style={{ display: "grid", gap: "1.25rem" }}>
+          <h1 className="h1">C'est parti pour jeudi.</h1>
+          <p className="lead">
+            Ton premier plan arrive jeudi matin{a.soupers ? `, ${a.soupers} soupers` : ""}
+            {a.foyer ? ` pour ${a.foyer}` : ""}
+            {a.epicerie && a.epicerie !== "Peu importe" ? `, chez ${a.epicerie}` : ""}. En attendant, la semaine{" "}
+            {week.label} est déjà en ligne.
+          </p>
+          <p>
+            <Link href={`/semaine/${week.slug}`} className="btn">
+              Voir les soupers de cette semaine
+            </Link>
+          </p>
+        </div>
+      ) : !done ? (
+        <fieldset style={{ border: 0, margin: 0, padding: 0 }}>
+          <legend className="h2" style={{ padding: 0 }}>
+            {cur.q}
+          </legend>
+          <div className="choices">
+            {cur.o.map((label) => (
+              <button
+                key={label}
+                type="button"
+                className="chip"
+                aria-pressed={a[cur.k] === label}
+                onClick={() => {
+                  setA({ ...a, [cur.k]: label });
+                  setStep(step + 1);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: "2rem", marginTop: "1.5rem" }}>
+            {step > 0 ? (
+              <button type="button" className="textbtn" onClick={() => setStep(step - 1)}>
+                Retour
+              </button>
+            ) : null}
+            <button type="button" className="textbtn" onClick={() => setStep(step + 1)}>
+              Passer
+            </button>
+          </div>
+        </fieldset>
+      ) : (
+        <div style={{ display: "grid", gap: "1rem", maxWidth: "36rem" }}>
+          <h1 className="h2">Des allergies ou des aliments à éviter?</h1>
+          <label htmlFor="allergies" style={{ fontWeight: 600 }}>
+            Facultatif
+          </label>
+          <input
+            id="allergies"
+            className="input"
+            type="text"
+            value={allergies}
+            onChange={(e) => setAllergies(e.target.value)}
+            placeholder="Ex. arachides, poisson"
+          />
+          <button type="button" className="btn" onClick={finish} style={{ justifySelf: "start" }}>
+            Terminer
+          </button>
+          <button type="button" className="textbtn" onClick={() => setStep(step - 1)} style={{ justifySelf: "start" }}>
+            Retour
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

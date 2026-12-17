@@ -1,0 +1,170 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { meals, money, week, type Store } from "@/lib/data";
+import { Price } from "./Site";
+
+export function EmailForm({ source, dark = false }: { source: string; dark?: boolean }) {
+  const router = useRouter();
+  const id = useId();
+  const [email, setEmail] = useState("");
+  const [ok, setOk] = useState(false);
+  const [state, setState] = useState<"idle" | "busy" | "error">("idle");
+  const [msg, setMsg] = useState("");
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!ok) {
+      setState("error");
+      setMsg("Coche la case pour accepter de recevoir nos courriels.");
+      return;
+    }
+    setState("busy");
+    try {
+      const r = await fetch("/api/inscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courriel: email, consentement: true, source }),
+      });
+      if (!r.ok) throw new Error();
+      router.push(`/inscription?courriel=${encodeURIComponent(email)}`);
+    } catch {
+      setState("error");
+      setMsg("Ça n'a pas fonctionné. Réessaie dans un instant.");
+    }
+  }
+
+  return (
+    <form className={`ef${dark ? " ef--dark" : ""}`} onSubmit={submit} noValidate={false}>
+      <label htmlFor={`${id}-e`} className="ef__label">
+        Ton courriel
+      </label>
+      <div className="ef__row">
+        <input
+          id={`${id}-e`}
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="toi@exemple.ca"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button className="btn" type="submit" disabled={state === "busy"}>
+          {state === "busy" ? "Un instant…" : "Recevoir mes menus"}
+        </button>
+      </div>
+      <label className="ef__consent">
+        <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
+        <span>J'accepte de recevoir les menus de la semaine par courriel. Désabonnement en un clic.</span>
+      </label>
+      <p className="ef__msg" role="status" aria-live="polite">
+        {state === "error" ? msg : ""}
+      </p>
+    </form>
+  );
+}
+
+export function Tonight() {
+  const [i, setI] = useState(0);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const m = meals[i];
+
+  function onKey(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    let n = idx;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (idx + 1) % meals.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (idx - 1 + meals.length) % meals.length;
+    else return;
+    e.preventDefault();
+    setI(n);
+    refs.current[n]?.focus();
+  }
+
+  return (
+    <div className="tn">
+      <div className="tn__days" role="group" aria-label="Choisis un soir">
+        {meals.map((x, idx) => (
+          <button
+            key={x.id}
+            ref={(el) => {
+              refs.current[idx] = el;
+            }}
+            type="button"
+            className="chip"
+            aria-pressed={idx === i}
+            onClick={() => setI(idx)}
+            onKeyDown={(e) => onKey(e, idx)}
+          >
+            {x.day}
+          </button>
+        ))}
+      </div>
+      <div className="tn__card" aria-live="polite">
+        <div className="tn__img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={m.id} src={m.photo} alt={m.alt} width={960} height={1200} className="fade" />
+        </div>
+        <div className="tn__body">
+          <p className="tn__meta">
+            {m.day} · {m.minutes}
+          </p>
+          <h3 className="tn__name">{m.name}</h3>
+          <Price value={m.price} label="pour 4" />
+          <ul className="tn__lines">
+            {m.lines
+              .filter((l) => l.store)
+              .map((l) => (
+                <li key={l.item}>
+                  <span>{l.item}</span>
+                  <span className="tag">{l.store}</span>
+                </li>
+              ))}
+          </ul>
+          <Link href={`/semaine/${week.slug}#${m.id}`} className="link">
+            Voir la recette
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Grocery() {
+  const [sel, setSel] = useState<Store | null>(null);
+  const lines = meals.flatMap((m) => m.lines.filter((l) => l.store).map((l) => ({ ...l, day: m.day })));
+  const total = sel ? week.stores.find((s) => s.name === sel)?.total ?? 0 : week.total;
+  return (
+    <div className="gr">
+      <div className="gr__stores" role="group" aria-label="Filtrer par épicerie">
+        <button type="button" className="chip" aria-pressed={sel === null} onClick={() => setSel(null)}>
+          Tout
+        </button>
+        {week.stores.map((s) => (
+          <button
+            key={s.name}
+            type="button"
+            className="chip"
+            aria-pressed={sel === s.name}
+            onClick={() => setSel(sel === s.name ? null : s.name)}
+          >
+            {s.name} · {money(s.total)}
+          </button>
+        ))}
+      </div>
+      <ul className="gr__list">
+        {lines.map((l) => (
+          <li key={l.item} className={sel && sel !== l.store ? "is-dim" : undefined}>
+            <span className="gr__item">{l.item}</span>
+            <span className="tag">{l.store}</span>
+            <span className="gr__price">{money(l.price)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="gr__total" aria-live="polite">
+        {sel ? `Chez ${sel}` : "Total de la semaine"} : <strong>{money(total)}</strong>
+      </p>
+    </div>
+  );
+}
