@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Price, WeekNav } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
 import { money, site } from "@/lib/data";
 import {
+  bannieres,
   coutParPortion,
   prixSouper,
   semaineParSlug,
@@ -129,6 +131,16 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
               <p className="lead">Touche une épicerie pour voir seulement ce que tu achètes là.</p>
             </div>
             <Grocery semaine={semaine} />
+            <p className="lead" style={{ marginTop: "2.5rem" }}>
+              Les rabais de la semaine, épicerie par épicerie :
+            </p>
+            <div className="storelinks">
+              {bannieres.map((b) => (
+                <Link key={b.slug} href={`/epiceries/${b.slug}`} className="chip">
+                  {b.nom}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

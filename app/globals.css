@@ -1065,6 +1065,68 @@ p {
   }
 }
 
+/* Les soupers d'une épicerie */
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dishes__item {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+}
+.dishes__img {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.dishes__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dishes__body {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+.dishes__body h3 {
+  font-size: 1.4rem;
+}
+.dishes__lines {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+  .dishes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .dishes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Liens vers les pages par épicerie */
+.storelinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.storelinks a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 /* Archives des semaines */
 .weeks {
   display: grid;
@@ -1198,6 +1260,7 @@ p {
 .cta > *,
 .plans > *,
 .weeks__item > *,
-.weeknav > * {
+.weeknav > *,
+.dishes > * {
   min-width: 0;
 }
