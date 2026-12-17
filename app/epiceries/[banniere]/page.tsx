@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
+import CapsuleStack from "@/components/hx/CapsuleStack";
 import { money } from "@/lib/data";
 import { filAriane, pageMeta } from "@/lib/seo";
 import {
@@ -63,7 +64,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
               <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} />
             </div>
           ) : null}
-          {soupers.length > 0 ? (
+          {soupers.length === 1 ? (
             <ul className="herostrip rise-3">
               {soupers.map(({ meal }) => (
                 <li key={meal.id}>
@@ -73,6 +74,20 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
             </ul>
           ) : null}
         </section>
+
+        {soupers.length > 1 ? (
+          <section className="capsule capsule--tight" aria-label={`Les soupers qui profitent des rabais de ${b.nom}`}>
+            <CapsuleStack
+              cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
+                src: meal.photo,
+                alt: meal.alt,
+                title: `${meal.day} : ${meal.short.toLowerCase()}`,
+                text: `${lines.map((l) => l.item.split(",")[0]).join(" · ")}, en rabais chez ${b.nom}.`,
+              }))}
+              label={`Les soupers qui profitent des rabais de ${b.nom}`}
+            />
+          </section>
+        ) : null}
 
         {lignes.length > 0 ? (
           <>

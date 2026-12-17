@@ -21,7 +21,7 @@ const CSS = `
 }
 `;
 
-export default function LightRaysPaperLight() {
+export default function LightRaysPaperLight({ background = "#f7dc86" }: { background?: string }) {
   const __root = useRef(null);
 
   useLayoutEffect(() => {
@@ -1283,7 +1283,7 @@ export default function LightRaysPaperLight() {
     const config = {
       "family": "minimal",
       "preset": "paper-light",
-      "background": "#f7dc86",
+      "background": background,
       "textColor": "#1a1814",
       "params": {
         "origin": [
@@ -1342,7 +1342,7 @@ export default function LightRaysPaperLight() {
 
   return (
     <div ref={__root} className="lr-host lr-export">
-      <div className="lr-frame" style={{ '--lr-w': '4000px', '--lr-h': '4000px', '--lr-bg': '#f7dc86', '--lr-ink': '#1a1814' }}>
+      <div className="lr-frame" style={{ '--lr-w': '4000px', '--lr-h': '4000px', '--lr-bg': background, '--lr-ink': '#1a1814' }}>
         <div className="lr-root">
           <canvas className="lr-canvas" aria-hidden="true"></canvas>
           <div className="lr-copy" style={{ '--lr-zx': '7%', '--lr-zy': '58%', '--lr-zw': '50%', '--lr-zh': '30%', '--lr-mx': '7%', '--lr-my': '60%', '--lr-mw': '86%', '--lr-mh': '30%', '--lr-za': 'flex-start', '--lr-ma': 'center' }} hidden>

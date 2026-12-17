@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Site";
+import LightRays from "@/components/hx/LightRays";
 import { plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 
@@ -16,12 +17,17 @@ export default function Prix() {
     <>
       <Header current="prix" />
       <main id="contenu">
-        <section className="wrap week-hero">
-          <h1 className="h1 rise">Des forfaits légers comme ta facture</h1>
+        <section className="cta-light prix-hero">
+          <div className="cta-light__bg" aria-hidden="true">
+            <LightRays background="#f3dccd" />
+          </div>
+          <div className="wrap week-hero">
+            <h1 className="h1 rise">Des forfaits légers comme ta facture</h1>
           <p className="lead rise-2">
             Pendant le lancement, le plan personnalisé est offert. Les 500 premiers abonnés gardent ensuite l'Essentiel
             à 29 $ par an.
           </p>
+          </div>
         </section>
         <section className="section" style={{ paddingTop: "1rem" }}>
           <div className="wrap">

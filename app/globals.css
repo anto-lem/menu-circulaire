@@ -1485,3 +1485,16 @@ p {
 .cta-light .wrap {
   position: relative;
 }
+.rising {
+  background: var(--sage);
+  overflow-x: clip;
+}
+.prix-hero {
+  background: var(--blush);
+}
+.prix-hero .week-hero {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.capsule--tight {
+  padding-top: 0;
+}

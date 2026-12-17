@@ -62,7 +62,7 @@ export default function Home() {
         </section>
 
         <section className="expand" aria-label="Le comptoir de la semaine">
-          <ScrollExpand />
+          <ScrollExpand body={`${semaine.meals.length} soupers pour ${semaine.people}, ${money(total)} avec les rabais de la semaine.`} />
         </section>
 
         <section className="section field-white round-top" aria-labelledby="ce-soir">

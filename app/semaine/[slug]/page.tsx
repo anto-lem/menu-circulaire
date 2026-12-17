@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Price, WeekNav } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
+import ScrollExpand from "@/components/hx/ScrollExpand";
 import { money, site } from "@/lib/data";
 import { filAriane, pageMeta } from "@/lib/seo";
 import {
@@ -73,6 +74,15 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
           <div className="rise-3">
             <Price value={total} label={`au total, soit ${money(coutParPortion(semaine))} la portion`} />
           </div>
+        </section>
+
+        <section className="expand" aria-label="Le souper vedette de la semaine">
+          <ScrollExpand
+            image={(meals.find((m) => m.id === "jeudi") ?? meals[0]).photo}
+            alt={(meals.find((m) => m.id === "jeudi") ?? meals[0]).alt}
+            title={`${meals.length} soupers, ${money(total)} pour la semaine.`}
+            body={`Soit ${money(coutParPortion(semaine))} la portion, pour ${semaine.people} personnes.`}
+          />
         </section>
 
         <nav className="daynav" aria-label="Aller à un soir">

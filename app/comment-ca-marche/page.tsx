@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header, Steps } from "@/components/Site";
+import RisingFrames from "@/components/hx/RisingFrames";
+import { semaineCourante } from "@/lib/semaines";
 import { EmailForm } from "@/components/Interactive";
 import { faq } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
@@ -26,7 +28,14 @@ export default function How() {
           <h1 className="h1 rise">De la circulaire à tes soupers</h1>
           <p className="lead rise-2">Trois jours, une seule chose à faire de ton côté : aller à l'épicerie avec ta liste.</p>
         </section>
-        <section className="section field-sage round-top">
+        <section className="rising round-top" aria-label="La semaine en images : de la circulaire au souper">
+          <RisingFrames
+            pictures={semaineCourante().meals.map((m) => ({ src: m.photo }))}
+            words={["Mardi : la circulaire", "Mercredi : tes soupers", "Jeudi : ton plan", "Puis l’épicerie"]}
+            label="La semaine en images : de la circulaire au souper"
+          />
+        </section>
+        <section className="section field-sage">
           <div className="wrap">
             <Steps />
           </div>

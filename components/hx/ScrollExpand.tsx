@@ -22,7 +22,9 @@ const CSS = `
 .sxp-hint{position:absolute;left:0;right:0;bottom:1.25rem;text-align:center;font-size:.8125rem;letter-spacing:.02em;color:rgba(255,255,255,.55);pointer-events:none;will-change:opacity,transform}
 `;
 
-export default function ScrollExpand() {
+type Props = { image?: string; alt?: string; title?: string; body?: string };
+
+export default function ScrollExpand({ image, alt, title = "Toute l'épicerie de la semaine, sur un comptoir.", body = "Cinq soupers pour quatre, avec les rabais de la semaine." }: Props) {
   const __root = useRef(null);
 
   useLayoutEffect(() => {
@@ -100,18 +102,18 @@ export default function ScrollExpand() {
       <div className="sxp-track">
         <div className="sxp-stage">
           <div className="sxp-frame" style={{ clipPath: 'inset(18% 28% 18% 28% round 28px)' }}>
+            {image ? (
+              <img className="sxp-media" style={{ transform: 'scale(1.28)' }} src={image} alt={alt ?? ''} draggable="false" decoding="async" loading="lazy" />
+            ) : (
             <video className="sxp-media" style={{ transform: 'scale(1.28)' }} autoPlay muted loop playsInline preload="metadata" poster="/assets/world/scene-01-poster.webp" aria-label="Un comptoir de cuisine rempli d'épicerie qui se vide souper après souper">
-              <source src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
-              <source src="/assets/world/scene-01.mp4" type="video/mp4" />
-            </video>
+                <source src="/assets/world/scene-01-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
+                <source src="/assets/world/scene-01.mp4" type="video/mp4" />
+              </video>
+            )}
             <div className="sxp-scrim" style={{ opacity: '0' }}></div>
             <div className="sxp-overlay" style={{ opacity: '0', transform: 'translate3d(0,22px,0)' }}>
-              <p className="sxp-overlay-title">
-                Toute l'épicerie de la semaine, sur un comptoir.
-              </p>
-              <p className="sxp-overlay-body">
-                Cinq soupers pour quatre, 58,41 $ avec les rabais.
-              </p>
+              <p className="sxp-overlay-title">{title}</p>
+              <p className="sxp-overlay-body">{body}</p>
             </div>
           </div>
         </div>
