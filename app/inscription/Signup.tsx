@@ -21,6 +21,7 @@ export function Signup() {
   const [a, setA] = useState<Partial<Record<Key, string>>>({});
   const [allergies, setAllergies] = useState("");
   const [sent, setSent] = useState(false);
+  const [echec, setEchec] = useState(false);
 
   if (!courriel) {
     return (
@@ -38,12 +39,21 @@ export function Signup() {
   const cur = questions[Math.min(step, questions.length - 1)];
 
   async function finish() {
-    await fetch("/api/inscription", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ courriel, ...a, allergies: allergies || undefined, reponses: true }),
-    }).catch(() => null);
-    setSent(true);
+    setEchec(false);
+    try {
+      const r = await fetch("/api/inscription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courriel, ...a, allergies: allergies || undefined, reponses: true }),
+      });
+      if (!r.ok) throw new Error();
+      // Même garde que le formulaire courriel : stocke: false veut dire rien d'enregistré.
+      const data: { stocke?: boolean } = await r.json().catch(() => ({}));
+      if (data.stocke !== true) throw new Error();
+      setSent(true);
+    } catch {
+      setEchec(true);
+    }
   }
 
   return (
@@ -118,6 +128,9 @@ export function Signup() {
           <button type="button" className="btn" onClick={finish} style={{ justifySelf: "start" }}>
             Terminer
           </button>
+          <p className="ef__msg" role="status" aria-live="polite">
+            {echec ? "On n'a pas pu enregistrer tes réponses. Réessaie dans un moment." : ""}
+          </p>
           <button type="button" className="textbtn" onClick={() => setStep(step - 1)} style={{ justifySelf: "start" }}>
             Retour
           </button>

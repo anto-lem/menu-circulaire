@@ -38,10 +38,14 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
         body: JSON.stringify({ courriel: email, consentement: true, source }),
       });
       if (!r.ok) throw new Error();
+      // L'API répond 200 avec stocke: false quand aucune base n'est branchée.
+      // Sans ce test, on remercierait l'abonné pour un courriel parti nulle part.
+      const data: { stocke?: boolean } = await r.json().catch(() => ({}));
+      if (data.stocke !== true) throw new Error();
       router.push(`/inscription?courriel=${encodeURIComponent(email)}`);
     } catch {
       setState("error");
-      setMsg("Ça n'a pas fonctionné. Réessaie dans un instant.");
+      setMsg("On n'a pas pu enregistrer ton courriel. Réessaie dans un moment.");
     }
   }
 
