@@ -942,7 +942,7 @@ p {
   gap: 0.6rem;
 }
 .recipe ol li::marker {
-  color: var(--tomato);
+  color: var(--tomato-dark);
   font-weight: 700;
 }
 .pantry {
