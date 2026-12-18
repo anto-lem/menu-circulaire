@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Price } from "@/components/Site";
 import { EmailForm } from "@/components/Interactive";
-import CapsuleStack from "@/components/hx/CapsuleStack";
+import { CapsuleStackLazy as CapsuleStack } from "@/components/hx/Lazy";
 import { money } from "@/lib/data";
 import { filAriane, pageMeta } from "@/lib/seo";
 import {
@@ -123,15 +123,17 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
                     La semaine chez {b.nom}, en images
                   </h2>
                 </div>
-                <CapsuleStack
-                  cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
-                    src: meal.photo,
-                    alt: meal.alt,
-                    title: `${meal.day} : ${meal.short.toLowerCase()}`,
-                    text: `${lines.map((l) => l.item.split(",")[0]).join(" · ")}, en rabais chez ${b.nom}.`,
-                  }))}
-                  label={`Les soupers qui profitent des rabais de ${b.nom}`}
-                />
+                <div className="hx-slot" style={{ minHeight: `calc(${Math.min(soupers.length, 4)} * 156.25svh)` }}>
+                  <CapsuleStack
+                    cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
+                      src: meal.photo,
+                      alt: meal.alt,
+                      title: `${meal.day} : ${meal.short.toLowerCase()}`,
+                      text: `${lines.map((l) => l.item.split(",")[0]).join(" · ")}, en rabais chez ${b.nom}.`,
+                    }))}
+                    label={`Les soupers qui profitent des rabais de ${b.nom}`}
+                  />
+                </div>
               </section>
             ) : null}
 
