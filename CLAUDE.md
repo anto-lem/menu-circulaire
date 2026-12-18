@@ -15,7 +15,7 @@ On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
 - Next.js 16 (App Router), React 19, TypeScript strict, CSS global dans `app/globals.css` (pas de Tailwind).
 - Polices : Fraunces (titres) et Figtree (texte), via `@fontsource-variable`.
 - Hébergement : Vercel, projet `menuscirculaire` (compte personnel). Chaque push sur `main` déploie en production.
-- Base de données : Postgres Neon via `DATABASE_URL` (variable Vercel). `app/api/inscription/route.ts` crée la table `inscriptions` au besoin. Sans `DATABASE_URL`, l'API répond `stocke: false` et n'enregistre rien.
+- Infolettre : Brevo via `BREVO_API_KEY` et `BREVO_LIST_ID` (variables Vercel). `app/api/inscription/route.ts` crée ou met à jour le contact par REST, sans SDK. Les cinq réponses du questionnaire vont dans les attributs `FOYER`, `SOUPERS`, `EPICERIE`, `TEMPS` et `ALLERGIES`, qui doivent exister dans Brevo. Sans `BREVO_API_KEY`, l'API répond `stocke: false` et n'enregistre rien ; un refus de Brevo renvoie 502. Le client vérifie `stocke === true` avant de confirmer : il ne faut jamais remercier un abonné dont le courriel n'est pas enregistré.
 
 Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 
