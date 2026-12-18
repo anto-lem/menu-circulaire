@@ -32,6 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr-CA">
       <body>
+        {/* Les effets HorizonX sont en ssr: false : sans JavaScript ils ne rendent
+            rien et leur hauteur réservée laisserait des écrans de vide. */}
+        <noscript>
+          <style>{".hx-slot{min-height:0!important}"}</style>
+        </noscript>
         {children}
         <script
           type="application/ld+json"
