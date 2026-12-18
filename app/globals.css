@@ -207,7 +207,9 @@ p {
   text-underline-offset: 5px;
 }
 .link::after {
-  content: " →";
+  /* Le second terme est le texte de remplacement : la flèche reste visible mais
+     n'entre plus dans le nom lu par les lecteurs d'écran. */
+  content: " →" / "";
 }
 
 /* Type */
@@ -803,7 +805,8 @@ p {
   display: none;
 }
 .faq summary::after {
-  content: "+";
+  /* Indicateur visuel seulement : il ne doit pas s'ajouter au nom de la question. */
+  content: "+" / "";
   position: absolute;
   right: 1.4rem;
   top: 50%;
