@@ -1,7 +1,13 @@
-import { neon } from "@neondatabase/serverless";
-
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const FIELDS = ["foyer", "soupers", "epicerie", "temps", "allergies"] as const;
+
+/** Les cinq réponses du questionnaire, et le nom de l'attribut Brevo qui les reçoit. */
+const CHAMPS = {
+  foyer: "FOYER",
+  soupers: "SOUPERS",
+  epicerie: "EPICERIE",
+  temps: "TEMPS",
+  allergies: "ALLERGIES",
+} as const;
 
 function clean(v: unknown, max = 200): string | null {
   return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
@@ -17,33 +23,55 @@ export async function POST(req: Request) {
   const courriel = clean(body.courriel, 254)?.toLowerCase();
   if (!courriel || !EMAIL.test(courriel)) return Response.json({ ok: false, erreur: "courriel" }, { status: 400 });
 
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    // Aucune base de données branchée : on ne perd rien en silence, on le signale dans les journaux Vercel.
-    console.warn("[inscription] DATABASE_URL absent, inscription non enregistrée", { source: body.source });
+  // Première étape : on exige le consentement. Deuxième étape (reponses) : le
+  // contact existe déjà, on ne fait que compléter ses attributs.
+  const reponses = body.reponses === true;
+  if (!reponses && body.consentement !== true) {
+    return Response.json({ ok: false, erreur: "consentement" }, { status: 400 });
+  }
+
+  const cle = process.env.BREVO_API_KEY;
+  const liste = Number(process.env.BREVO_LIST_ID);
+  if (!cle) {
+    // Aucune infolettre branchée : on ne perd rien en silence, le client voit
+    // stocke: false et affiche une erreur au lieu d'un faux merci.
+    console.warn("[inscription] BREVO_API_KEY absent, inscription non enregistrée", { source: body.source });
     return Response.json({ ok: true, stocke: false });
   }
 
-  const sql = neon(url);
-  await sql`create table if not exists inscriptions (
-    courriel text primary key,
-    consentement boolean not null default false,
-    consentement_le timestamptz,
-    foyer text, soupers text, epicerie text, temps text, allergies text,
-    source text,
-    cree_le timestamptz not null default now(),
-    maj_le timestamptz not null default now()
-  )`;
-
-  if (body.reponses) {
-    const v = Object.fromEntries(FIELDS.map((f) => [f, clean(body[f])]));
-    await sql`update inscriptions set foyer = ${v.foyer}, soupers = ${v.soupers}, epicerie = ${v.epicerie},
-      temps = ${v.temps}, allergies = ${v.allergies}, maj_le = now() where courriel = ${courriel}`;
+  const attributes: Record<string, string> = {};
+  if (reponses) {
+    for (const [champ, attribut] of Object.entries(CHAMPS)) {
+      const v = clean(body[champ]);
+      if (v) attributes[attribut] = v;
+    }
   } else {
-    if (body.consentement !== true) return Response.json({ ok: false, erreur: "consentement" }, { status: 400 });
-    await sql`insert into inscriptions (courriel, consentement, consentement_le, source)
-      values (${courriel}, true, now(), ${clean(body.source, 40)})
-      on conflict (courriel) do update set consentement = true, consentement_le = now(), maj_le = now()`;
+    const source = clean(body.source, 40);
+    if (source) attributes.SOURCE = source;
+    attributes.CONSENTEMENT_LE = new Date().toISOString().slice(0, 10);
   }
+
+  try {
+    const r = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": cle, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        email: courriel,
+        attributes,
+        ...(Number.isInteger(liste) && liste > 0 ? { listIds: [liste] } : {}),
+        updateEnabled: true,
+      }),
+    });
+    // 201 à la création, 204 à la mise à jour d'un contact déjà connu.
+    if (!r.ok) {
+      const detail = await r.text().catch(() => "");
+      console.error("[inscription] Brevo a refusé l'inscription", { statut: r.status, detail: detail.slice(0, 300) });
+      return Response.json({ ok: false, stocke: false }, { status: 502 });
+    }
+  } catch (e) {
+    console.error("[inscription] Brevo injoignable", e);
+    return Response.json({ ok: false, stocke: false }, { status: 502 });
+  }
+
   return Response.json({ ok: true, stocke: true });
 }
