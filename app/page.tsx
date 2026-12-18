@@ -5,7 +5,7 @@ import { EmailForm, Tonight } from "@/components/Interactive";
 import ScrollExpand from "@/components/hx/ScrollExpand";
 import { CapsuleStackLazy as CapsuleStack } from "@/components/hx/Lazy";
 import LightRays from "@/components/hx/LightRaysLazy";
-import { faq, money, plans } from "@/lib/data";
+import { faq, money, palette, plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import { coutParPortion, prixSouper, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
 
@@ -202,7 +202,7 @@ export default function Home() {
 
         <section className="section field-butter cta-light" aria-labelledby="go">
           <div className="cta-light__bg" aria-hidden="true">
-            <LightRays />
+            <LightRays background={palette.butter} />
           </div>
           <div className="wrap cta">
             <h2 id="go" className="h2">

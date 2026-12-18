@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "@/components/Site";
 import LightRays from "@/components/hx/LightRaysLazy";
-import { plans } from "@/lib/data";
+import { palette, plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -19,7 +19,7 @@ export default function Prix() {
       <main id="contenu">
         <section className="cta-light prix-hero">
           <div className="cta-light__bg" aria-hidden="true">
-            <LightRays background="#f3dccd" />
+            <LightRays background={palette.blush} />
           </div>
           <div className="wrap week-hero">
             <h1 className="h1">Des forfaits légers comme ta facture</h1>

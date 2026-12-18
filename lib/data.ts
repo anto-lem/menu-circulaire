@@ -6,6 +6,20 @@ export const site = {
   email: "antoine.lemieux10@gmail.com",
 };
 
+/** La palette en hexadécimal, pour le code qui ne peut pas lire une variable CSS.
+ *  Les effets HorizonX analysent cette valeur avec hexA() et l'envoient au
+ *  nuanceur WebGL : leur passer var(--butter) casse l'effet et son affiche de
+ *  repli. Ces valeurs doivent rester identiques aux tokens de :root dans
+ *  app/globals.css. */
+export const palette = {
+  paper: "#fbf5ec",
+  ink: "#23201c",
+  tomato: "#c9461f",
+  sage: "#2f4a3a",
+  butter: "#f7dc86",
+  blush: "#f3dccd",
+} as const;
+
 export const plans = [
   {
     id: "gratuit",
