@@ -38,7 +38,9 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 
 ## Règles de design
 
-- Palette (tokens dans `:root`) : papier `--paper` #FBF5EC, encre `--ink` #23201C, tomate `--tomato` #C9461F (action), sauge `--sage` #2F4A3A, beurre `--butter` #F7DC86, rose `--blush` #F3DCCD.
+- Palette (tokens dans `:root`) : papier `--paper` #FBF5EC, encre `--ink` #23201C, tomate `--tomato` #C9461F (action), sauge `--sage` #2F4A3A, beurre `--butter` #F7DC86, rose `--blush` #F3DCCD, blanc `--white` #FFFFFF (fond des cartes et du champ `field-white`).
+- La palette existe aussi en hexadécimal dans `palette` (`lib/data.ts`), pour le code qui ne peut pas lire une variable CSS : les effets HorizonX l'analysent et l'envoient au nuanceur WebGL. Leur passer `var(--butter)` casse l'effet. Les deux listes doivent rester identiques.
+- Contraste : tomate sur papier donne 4,42:1, sous le seuil AA du texte normal. Pour du texte en tomate sur fond papier, utiliser `--tomato-dark` (5,97:1). La tomate reste bonne sur blanc (4,80:1) et comme couleur d'ornement.
 - Coins arrondis (28 px les médias, boutons en pilule), champs de couleur pleine entre les sections, pas de dégradés, pas d'ombres sur les éléments au repos, pas d'emoji ni d'icônes décoratives.
 - Titres de 2 lignes maximum à toutes les largeurs. Pas de petites étiquettes en majuscules au-dessus des titres. Pas de numérotation 01/02/03.
 - Une seule action principale par écran : « Recevoir mes menus ».
@@ -76,4 +78,6 @@ Groupes : Sobeys (IGA, Tradition, Bonichoix), Loblaw (Maxi, Provigo), Metro inc.
 
 - Toute nouvelle photo de plat : JPEG 960 x 1200 qualité 74, plus deux versions WebP `-480.webp` et `-960.webp` (même nom). Utiliser `srcSet` sur les images du haut de page.
 - Les effets HorizonX sont dans `components/hx/`. Ceux sous la ligne de flottaison passent par `components/hx/Lazy.tsx`, la lumière WebGL par `LightRaysLazy`. Leurs hauteurs sont réservées dans `globals.css` : les garder à jour si on change un effet.
+- Les quatre fichiers de `components/hx/` portent `@ts-nocheck` : environ 2900 lignes de code importé échappent au typage, donc `npx tsc --noEmit` ne les protège pas. En toucher une ligne demande une vérification manuelle. Ne pas y ajouter de logique propre au site : l'adaptation se fait dans les composants qui les montent.
+- Les effets en `ssr: false` ne rendent rien sans JavaScript. Le `noscript` de `app/layout.tsx` replie `.hx-slot` à zéro pour qu'il ne reste pas des écrans de vide. Toute nouvelle réserve de hauteur doit porter la classe `hx-slot`.
 - Pas d'animation d'entrée (`rise`) sur le titre ou l'image principale d'une page : ça retarde l'affichage mesuré par Google.
