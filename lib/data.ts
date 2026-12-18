@@ -3,7 +3,7 @@
 export const site = {
   name: "Menus Circulaire",
   url: "https://menuscirculaire.ca",
-  email: "bonjour@menuscirculaire.ca",
+  email: "antoine.lemieux10@gmail.com",
 };
 
 export const plans = [
