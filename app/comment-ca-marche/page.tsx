@@ -25,7 +25,7 @@ export default function How() {
       <Header current="comment" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">De la circulaire à tes soupers</h1>
+          <h1 className="h1">De la circulaire à tes soupers</h1>
           <p className="lead rise-2">Trois jours, une seule chose à faire de ton côté : aller à l'épicerie avec ta liste.</p>
         </section>
         <section className="rising round-top" aria-labelledby="semaine-images">

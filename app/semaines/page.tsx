@@ -22,7 +22,7 @@ export default function Semaines() {
       <Header current="semaines" />
       <main id="contenu">
         <section className="wrap week-hero">
-          <h1 className="h1 rise">Les semaines déjà publiées</h1>
+          <h1 className="h1">Les semaines déjà publiées</h1>
           <p className="lead rise-2">
             De la plus récente à la plus ancienne. Les prix de chaque semaine sont ceux de sa circulaire, du jeudi au
             mercredi suivant.

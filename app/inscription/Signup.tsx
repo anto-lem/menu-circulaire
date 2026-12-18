@@ -25,7 +25,7 @@ export function Signup() {
   if (!courriel) {
     return (
       <div className="signup">
-        <h1 className="h1 rise">Tes soupers, chaque jeudi matin</h1>
+        <h1 className="h1">Tes soupers, chaque jeudi matin</h1>
         <p className="lead rise-2">Gratuit pendant le lancement. Commence par ton courriel, on te pose ensuite 4 petites questions.</p>
         <div className="rise-3">
           <EmailForm source="inscription" />
