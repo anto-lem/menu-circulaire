@@ -132,6 +132,18 @@ export function Price({ value, label }: { value: number; label?: string }) {
   );
 }
 
+/** Allergènes d'un souper. Une liste vide ne promet rien : elle dit seulement
+ *  qu'aucun allergène prioritaire ne figure parmi les ingrédients nommés. Le
+ *  rappel de lire les étiquettes accompagne toujours la mention. */
+export function Allergenes({ liste }: { liste: string[] }) {
+  return (
+    <p className="allerg">
+      <strong>Allergènes :</strong>{" "}
+      {liste.length > 0 ? liste.join(", ") : "aucun parmi les ingrédients listés"}. Lis toujours les étiquettes.
+    </p>
+  );
+}
+
 export function Steps() {
   const s = [
     { d: "Mardi", t: "Mardi, on lit la circulaire", p: "Maxi, Super C, IGA, Metro et Provigo publient leurs rabais. On garde les vrais." },

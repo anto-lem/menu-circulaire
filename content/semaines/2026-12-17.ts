@@ -22,6 +22,7 @@ const semaine: Semaine = {
         { item: "Carottes, sac de 3 lb", banniere: "Maxi", price: 0.99 },
       ],
       pantry: ["2 c. à soupe d'huile", "1 c. à thé de paprika", "Sel et poivre"],
+      allergenes: [],
       steps: [
         "Chauffer le four à 425 °F.",
         "Couper 1,5 lb de patates et 4 carottes en gros morceaux.",
@@ -43,6 +44,7 @@ const semaine: Semaine = {
         { item: "Patates du sac de lundi", banniere: null, price: 0 },
       ],
       pantry: ["2 c. à soupe de moutarde de Dijon", "1/2 tasse de bouillon", "Beurre, sel, poivre"],
+      allergenes: ["moutarde", "lait"],
       steps: [
         "Couper les choux en deux et les rôtir 20 minutes à 425 °F.",
         "Faire bouillir 1,5 lb de patates et les écraser avec du beurre.",
@@ -64,6 +66,7 @@ const semaine: Semaine = {
         { item: "Oignons, sac de 3 lb", banniere: "Maxi", price: 0.99 },
       ],
       pantry: ["2 c. à soupe de poudre de cari", "1,5 tasse de riz", "Huile, sel"],
+      allergenes: ["noix (coco)"],
       steps: [
         "Lancer le riz.",
         "Faire revenir 2 oignons émincés dans l'huile.",
@@ -85,6 +88,7 @@ const semaine: Semaine = {
         { item: "Fromage en barre, 400 g", banniere: "Maxi", price: 4.44 },
       ],
       pantry: ["450 g de pâtes courtes"],
+      allergenes: ["lait", "blé"],
       steps: [
         "Cuire les pâtes.",
         "Dorer le bacon coupé en morceaux, ajouter la sauce.",
@@ -106,6 +110,7 @@ const semaine: Semaine = {
         { item: "Patates du sac de lundi", banniere: null, price: 0 },
       ],
       pantry: ["Huile, sel, poivre", "1 citron ou un filet de vinaigre"],
+      allergenes: ["poisson"],
       steps: [
         "Couper les patates en quartiers et les rôtir 15 minutes à 400 °F.",
         "Ajouter le saumon assaisonné sur la plaque.",
