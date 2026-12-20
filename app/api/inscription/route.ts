@@ -1,12 +1,14 @@
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Les cinq réponses du questionnaire, et le nom de l'attribut Brevo qui les reçoit. */
+/** Phase 1 : aucune allergie n'est collectée. Les attributs ALLERGIES et
+ *  ALLERGIES_CONSENTEMENT_LE restent dans Brevo, inutilisés, en attendant la
+ *  phase 2 et une validation par une personne qualifiée. */
 const CHAMPS = {
   foyer: "FOYER",
   soupers: "SOUPERS",
   epicerie: "EPICERIE",
   temps: "TEMPS",
-  allergies: "ALLERGIES",
 } as const;
 
 /** La date du jour côté serveur, en AAAA-MM-JJ. */
@@ -35,14 +37,6 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, erreur: "consentement" }, { status: 400 });
   }
 
-  // Une allergie est un renseignement de santé : pas de drapeau de consentement,
-  // pas d'allergie. Le refus est ici et pas seulement dans l'interface, pour
-  // qu'un appel direct à l'API ne puisse pas contourner la case.
-  const allergies = clean(body.allergies);
-  if (allergies && body.consentementAllergies !== true) {
-    return Response.json({ ok: false, erreur: "consentement-allergies" }, { status: 400 });
-  }
-
   const cle = process.env.BREVO_API_KEY;
   const liste = Number(process.env.BREVO_LIST_ID);
   if (!cle) {
@@ -54,14 +48,11 @@ export async function POST(req: Request) {
 
   const attributes: Record<string, string> = {};
   if (reponses) {
+    // body.allergies et body.consentementAllergies sont ignorés s'ils arrivent :
+    // CHAMPS ne les contient plus, donc rien ne les copie vers Brevo.
     for (const [champ, attribut] of Object.entries(CHAMPS)) {
-      const v = champ === "allergies" ? allergies : clean(body[champ]);
+      const v = clean(body[champ]);
       if (v) attributes[attribut] = v;
-    }
-    // Preuve du consentement au renseignement de santé. La date vient du
-    // serveur, jamais d'une valeur fournie par le client.
-    if (allergies && body.consentementAllergies === true) {
-      attributes.ALLERGIES_CONSENTEMENT_LE = aujourdhui();
     }
   } else {
     const source = clean(body.source, 40);

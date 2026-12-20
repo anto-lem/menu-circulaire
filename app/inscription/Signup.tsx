@@ -21,8 +21,6 @@ export function Signup() {
   const [pret, setPret] = useState(false);
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Partial<Record<Key, string>>>({});
-  const [allergies, setAllergies] = useState("");
-  const [okAllergies, setOkAllergies] = useState(false);
   const [sent, setSent] = useState(false);
   const [echec, setEchec] = useState(false);
 
@@ -47,25 +45,14 @@ export function Signup() {
 
   const done = step >= questions.length;
   const cur = questions[Math.min(step, questions.length - 1)];
-  // Une allergie est un renseignement de santé : elle ne part qu'avec un
-  // consentement distinct, exigé seulement si le champ est rempli.
-  const allergiesRemplies = allergies.trim().length > 0;
-  const bloque = allergiesRemplies && !okAllergies;
 
   async function finish() {
-    if (bloque) return;
     setEchec(false);
     try {
       const r = await fetch("/api/inscription", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          courriel,
-          ...a,
-          allergies: allergiesRemplies ? allergies : undefined,
-          consentementAllergies: allergiesRemplies ? okAllergies : undefined,
-          reponses: true,
-        }),
+        body: JSON.stringify({ courriel, ...a, reponses: true }),
       });
       if (!r.ok) throw new Error();
       // Même garde que le formulaire courriel : stocke: false veut dire rien d'enregistré.
@@ -135,38 +122,13 @@ export function Signup() {
         </fieldset>
       ) : (
         <div style={{ display: "grid", gap: "1rem", maxWidth: "36rem" }}>
-          <h1 className="h2">Des allergies ou des aliments à éviter?</h1>
-          <label htmlFor="allergies" style={{ fontWeight: 600 }}>
-            Allergies (facultatif)
-          </label>
-          <input
-            id="allergies"
-            className="input"
-            type="text"
-            value={allergies}
-            onChange={(e) => setAllergies(e.target.value)}
-            placeholder="Ex. arachides, poisson"
-            aria-describedby="allergies-aide"
-          />
-          <p id="allergies-aide" className="note">
-            Une allergie est un renseignement de santé. Si tu l'indiques, on l'utilise seulement pour adapter ton plan,
-            et tu peux la retirer en tout temps. Lis toujours les étiquettes.
-          </p>
-          {allergiesRemplies ? (
-            <label className="ef__consent">
-              <input type="checkbox" checked={okAllergies} onChange={(e) => setOkAllergies(e.target.checked)} />
-              <span>J'accepte que mes allergies servent à adapter mon plan.</span>
-            </label>
-          ) : null}
-          <button type="button" className="btn" onClick={finish} disabled={bloque} style={{ justifySelf: "start" }}>
+          <h1 className="h2">C'est tout ce qu'il nous faut.</h1>
+          <p className="lead">On monte ton plan avec ces réponses. Tu pourras les changer en tout temps.</p>
+          <button type="button" className="btn" onClick={finish} style={{ justifySelf: "start" }}>
             Terminer
           </button>
           <p className="ef__msg" role="status" aria-live="polite">
-            {bloque
-              ? "Coche la case pour que tes allergies servent à adapter ton plan, ou vide le champ."
-              : echec
-                ? "On n'a pas pu enregistrer tes réponses. Réessaie dans un moment."
-                : ""}
+            {echec ? "On n'a pas pu enregistrer tes réponses. Réessaie dans un moment." : ""}
           </p>
           <button type="button" className="textbtn" onClick={() => setStep(step - 1)} style={{ justifySelf: "start" }}>
             Retour
