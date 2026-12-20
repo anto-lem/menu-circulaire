@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { EmailForm } from "@/components/Interactive";
+import { useEffect, useState } from "react";
+import { EmailForm, lireCourriel, oublierCourriel } from "@/components/Interactive";
 import { semaineCourante } from "@/lib/semaines";
 
 const questions = [
@@ -16,12 +15,23 @@ const questions = [
 type Key = (typeof questions)[number]["k"];
 
 export function Signup() {
-  const courriel = useSearchParams().get("courriel");
+  // Le courriel vient de sessionStorage, jamais de l'URL. Il n'existe pas au
+  // rendu serveur, d'où l'attente avant de choisir quoi afficher.
+  const [courriel, setCourriel] = useState<string | null>(null);
+  const [pret, setPret] = useState(false);
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Partial<Record<Key, string>>>({});
   const [allergies, setAllergies] = useState("");
+  const [okAllergies, setOkAllergies] = useState(false);
   const [sent, setSent] = useState(false);
   const [echec, setEchec] = useState(false);
+
+  useEffect(() => {
+    setCourriel(lireCourriel());
+    setPret(true);
+  }, []);
+
+  if (!pret) return <div className="signup" aria-busy="true" />;
 
   if (!courriel) {
     return (
@@ -37,19 +47,31 @@ export function Signup() {
 
   const done = step >= questions.length;
   const cur = questions[Math.min(step, questions.length - 1)];
+  // Une allergie est un renseignement de santé : elle ne part qu'avec un
+  // consentement distinct, exigé seulement si le champ est rempli.
+  const allergiesRemplies = allergies.trim().length > 0;
+  const bloque = allergiesRemplies && !okAllergies;
 
   async function finish() {
+    if (bloque) return;
     setEchec(false);
     try {
       const r = await fetch("/api/inscription", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courriel, ...a, allergies: allergies || undefined, reponses: true }),
+        body: JSON.stringify({
+          courriel,
+          ...a,
+          allergies: allergiesRemplies ? allergies : undefined,
+          consentementAllergies: allergiesRemplies ? okAllergies : undefined,
+          reponses: true,
+        }),
       });
       if (!r.ok) throw new Error();
       // Même garde que le formulaire courriel : stocke: false veut dire rien d'enregistré.
       const data: { stocke?: boolean } = await r.json().catch(() => ({}));
       if (data.stocke !== true) throw new Error();
+      oublierCourriel();
       setSent(true);
     } catch {
       setEchec(true);
@@ -115,7 +137,7 @@ export function Signup() {
         <div style={{ display: "grid", gap: "1rem", maxWidth: "36rem" }}>
           <h1 className="h2">Des allergies ou des aliments à éviter?</h1>
           <label htmlFor="allergies" style={{ fontWeight: 600 }}>
-            Facultatif
+            Allergies (facultatif)
           </label>
           <input
             id="allergies"
@@ -124,12 +146,27 @@ export function Signup() {
             value={allergies}
             onChange={(e) => setAllergies(e.target.value)}
             placeholder="Ex. arachides, poisson"
+            aria-describedby="allergies-aide"
           />
-          <button type="button" className="btn" onClick={finish} style={{ justifySelf: "start" }}>
+          <p id="allergies-aide" className="note">
+            Une allergie est un renseignement de santé. Si tu l’indiques, on l’utilise seulement pour adapter ton plan,
+            et tu peux la retirer en tout temps. Lis toujours les étiquettes.
+          </p>
+          {allergiesRemplies ? (
+            <label className="ef__consent">
+              <input type="checkbox" checked={okAllergies} onChange={(e) => setOkAllergies(e.target.checked)} />
+              <span>J’accepte que mes allergies servent à adapter mon plan.</span>
+            </label>
+          ) : null}
+          <button type="button" className="btn" onClick={finish} disabled={bloque} style={{ justifySelf: "start" }}>
             Terminer
           </button>
           <p className="ef__msg" role="status" aria-live="polite">
-            {echec ? "On n'a pas pu enregistrer tes réponses. Réessaie dans un moment." : ""}
+            {bloque
+              ? "Coche la case pour que tes allergies servent à adapter ton plan, ou vide le champ."
+              : echec
+                ? "On n'a pas pu enregistrer tes réponses. Réessaie dans un moment."
+                : ""}
           </p>
           <button type="button" className="textbtn" onClick={() => setStep(step - 1)} style={{ justifySelf: "start" }}>
             Retour

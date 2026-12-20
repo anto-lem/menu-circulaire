@@ -15,6 +15,31 @@ import {
 } from "@/lib/semaines";
 import { Price } from "./Site";
 
+/** Le courriel voyage entre l'inscription et le questionnaire sans passer par
+ *  l'URL. sessionStorage meurt avec l'onglet, et on le vide à la fin du
+ *  parcours. Les accès sont protégés : en navigation privée ils peuvent lever. */
+const CLE_COURRIEL = "mc:courriel";
+
+export function garderCourriel(v: string) {
+  try {
+    sessionStorage.setItem(CLE_COURRIEL, v);
+  } catch {}
+}
+
+export function lireCourriel(): string | null {
+  try {
+    return sessionStorage.getItem(CLE_COURRIEL);
+  } catch {
+    return null;
+  }
+}
+
+export function oublierCourriel() {
+  try {
+    sessionStorage.removeItem(CLE_COURRIEL);
+  } catch {}
+}
+
 export function EmailForm({ source, dark = false }: { source: string; dark?: boolean }) {
   const router = useRouter();
   const id = useId();
@@ -42,7 +67,10 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
       // Sans ce test, on remercierait l'abonné pour un courriel parti nulle part.
       const data: { stocke?: boolean } = await r.json().catch(() => ({}));
       if (data.stocke !== true) throw new Error();
-      router.push(`/inscription?courriel=${encodeURIComponent(email)}`);
+      // Jamais dans l'URL : elle finirait dans l'historique, les journaux du
+      // serveur et l'en-tête Referer. sessionStorage est vidé à la fin du parcours.
+      garderCourriel(email);
+      router.push("/inscription");
     } catch {
       setState("error");
       setMsg("On n'a pas pu enregistrer ton courriel. Réessaie dans un moment.");
@@ -71,7 +99,13 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
       </div>
       <label className="ef__consent">
         <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
-        <span>J'accepte de recevoir les menus de la semaine par courriel. Désabonnement en un clic.</span>
+        <span>
+          J’accepte de recevoir le plan de soupers du jeudi et les messages liés au service. Je peux me désabonner en
+          tout temps.{" "}
+          <Link href="/confidentialite" className="link-inline">
+            Politique de confidentialité
+          </Link>
+        </span>
       </label>
       <p className="ef__msg" role="status" aria-live="polite">
         {state === "error" ? msg : ""}
