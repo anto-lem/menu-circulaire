@@ -30,6 +30,14 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, erreur: "consentement" }, { status: 400 });
   }
 
+  // Une allergie est un renseignement de santé : pas de drapeau de consentement,
+  // pas d'allergie. Le refus est ici et pas seulement dans l'interface, pour
+  // qu'un appel direct à l'API ne puisse pas contourner la case.
+  const allergies = clean(body.allergies);
+  if (allergies && body.consentementAllergies !== true) {
+    return Response.json({ ok: false, erreur: "consentement-allergies" }, { status: 400 });
+  }
+
   const cle = process.env.BREVO_API_KEY;
   const liste = Number(process.env.BREVO_LIST_ID);
   if (!cle) {
@@ -42,7 +50,7 @@ export async function POST(req: Request) {
   const attributes: Record<string, string> = {};
   if (reponses) {
     for (const [champ, attribut] of Object.entries(CHAMPS)) {
-      const v = clean(body[champ]);
+      const v = champ === "allergies" ? allergies : clean(body[champ]);
       if (v) attributes[attribut] = v;
     }
   } else {
