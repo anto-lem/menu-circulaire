@@ -15,7 +15,9 @@ On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
 - Next.js 16 (App Router), React 19, TypeScript strict, CSS global dans `app/globals.css` (pas de Tailwind).
 - Polices : Fraunces (titres) et Figtree (texte), via `@fontsource-variable`.
 - Hébergement : Vercel, projet `menuscirculaire` (compte personnel). Chaque push sur `main` déploie en production.
-- Infolettre : Brevo via `BREVO_API_KEY` et `BREVO_LIST_ID` (variables Vercel). `app/api/inscription/route.ts` crée ou met à jour le contact par REST, sans SDK. Les cinq réponses du questionnaire vont dans les attributs `FOYER`, `SOUPERS`, `EPICERIE`, `TEMPS` et `ALLERGIES`, qui doivent exister dans Brevo. Sans `BREVO_API_KEY`, l'API répond `stocke: false` et n'enregistre rien ; un refus de Brevo renvoie 502. Le client vérifie `stocke === true` avant de confirmer : il ne faut jamais remercier un abonné dont le courriel n'est pas enregistré.
+- Infolettre : Brevo via `BREVO_API_KEY` et `BREVO_LIST_ID` (variables Vercel). `app/api/inscription/route.ts` crée ou met à jour le contact par REST, sans SDK. Sans `BREVO_API_KEY`, l'API répond `stocke: false` et n'enregistre rien ; un refus de Brevo renvoie 502. Le client vérifie `stocke === true` avant de confirmer : il ne faut jamais remercier un abonné dont le courriel n'est pas enregistré.
+- Sept attributs sont écrits dans Brevo. À l'inscription : `SOURCE` (d'où vient l'abonné) et `CONSENTEMENT_LE` (date du consentement). Au questionnaire : `FOYER`, `SOUPERS`, `EPICERIE`, `TEMPS` et `ALLERGIES`.
+- **Un attribut absent de Brevo est ignoré sans erreur.** L'appel réussit, la réponse est `stocke: true`, et la valeur disparaît en silence. Les sept doivent donc exister dans Brevo avant la première inscription, et tout nouvel attribut doit y être créé d'abord.
 
 Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 
@@ -32,6 +34,9 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 - Ne jamais inventer de témoignages, de nombre d'abonnés, de statistiques ni de « recommandé par des nutritionnistes ». Pas d'étiquette « Le plus choisi ».
 - Le titre « nutritionniste » est réservé aux membres de l'ODNQ : ne l'utiliser que pour une personne confirmée membre.
 - Allergies : toujours rappeler de lire les étiquettes. Aucune promesse santé ou perte de poids.
+- Consentement : la case de l'étape 1 n'est jamais précochée et reste obligatoire. Le champ allergies est facultatif et porte son texte d'aide ; s'il est rempli, une case distincte, elle aussi non précochée, devient obligatoire, et le bouton Terminer reste inactif tant qu'elle ne l'est pas. Le refus existe aussi côté serveur : des allergies sans le drapeau `consentementAllergies` renvoient 400, pour qu'un appel direct à l'API ne contourne pas la case. La date de ce consentement aux allergies n'est pas encore conservée : ça demanderait un huitième attribut Brevo.
+- Les allergènes d'un souper (`allergenes` dans `content/semaines`) sont dérivés des seuls ingrédients nommés, selon la liste des allergènes prioritaires de l'ACIA. Une liste vide s'affiche « aucun parmi les ingrédients listés », jamais « sans danger ».
+- Le courriel ne doit apparaître dans aucune URL : il voyage par `sessionStorage` entre l'inscription et le questionnaire, et il est effacé à la fin du parcours. Une adresse en chaîne de requête finit dans l'historique, les journaux et l'en-tête `Referer`.
 - Prix : en dollars canadiens, « taxes en sus ». Forfaits : Gratuit ; Essentiel 35 $/an ou 11,97 $ aux 3 mois ; Sur mesure 8,99 $/mois ou 79 $/an ; tarif fondateur 29 $/an pour les 500 premiers.
 - Les prix des circulaires sont des faits de la semaine : indiquer la période de validité (jeudi au mercredi) et que le prix en magasin a le dernier mot.
 - Les marques d'épiceries appartiennent à leurs propriétaires : ne pas utiliser leurs logos.
