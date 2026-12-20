@@ -45,6 +45,9 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
   const lignes = soupers.flatMap((s) => s.lines.map((l) => ({ ...l, day: s.meal.day })));
 
   const vedette = soupers[0]?.meal;
+  // La photo du souper en vedette est déjà en tête de page : la reprendre dans
+  // l'empilement la faisait paraître trois fois sur /epiceries/maxi.
+  const capsules = soupers.filter(({ meal }) => meal.id !== vedette?.id).slice(0, 4);
   const jsonLd = filAriane([{ name: `Rabais de ${b.nom}`, path: `/epiceries/${b.slug}` }]);
   const utilisees = totauxParBanniere(semaine).map((x) => x.nom);
   const autres = bannieres.filter((x) => x.nom !== b.nom);
@@ -116,16 +119,16 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
                 </p>
               </div>
             </section>
-            {soupers.length > 1 ? (
+            {capsules.length > 1 ? (
               <section className="capsule" aria-labelledby="soupers-banniere">
                 <div className="wrap section__head capsule__head">
                   <h2 id="soupers-banniere" className="h2">
                     La semaine chez {b.nom}, en images
                   </h2>
                 </div>
-                <div className="hx-slot" style={{ minHeight: `calc(${Math.min(soupers.length, 4)} * 156.25svh)` }}>
+                <div className="hx-slot" style={{ minHeight: `calc(${capsules.length} * 156.25svh)` }}>
                   <CapsuleStack
-                    cards={soupers.slice(0, 4).map(({ meal, lines }) => ({
+                    cards={capsules.map(({ meal, lines }) => ({
                       src: meal.photo,
                       alt: meal.alt,
                       title: `${meal.day} : ${meal.short.toLowerCase()}`,
