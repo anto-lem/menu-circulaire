@@ -35,7 +35,7 @@ export default function How() {
           <div className="hx-slot hx-slot--rising">
           <RisingFrames
             pictures={semaineCourante().meals.map((m) => ({ src: m.photo }))}
-            words={["Mardi : la circulaire", "Mercredi : tes soupers", "Jeudi : ton plan", "Puis l’épicerie"]}
+            words={["Mardi : la circulaire", "Mercredi : tes soupers", "Jeudi : ton plan", "Puis l'épicerie"]}
             label="La semaine en images : de la circulaire au souper"
           />
           </div>

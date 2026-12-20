@@ -100,7 +100,7 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
       <label className="ef__consent">
         <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
         <span>
-          J’accepte de recevoir le plan de soupers du jeudi et les messages liés au service. Je peux me désabonner en
+          J'accepte de recevoir le plan de soupers du jeudi et les messages liés au service. Je peux me désabonner en
           tout temps.{" "}
           <Link href="/confidentialite" className="link-inline">
             Politique de confidentialité

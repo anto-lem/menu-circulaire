@@ -149,13 +149,13 @@ export function Signup() {
             aria-describedby="allergies-aide"
           />
           <p id="allergies-aide" className="note">
-            Une allergie est un renseignement de santé. Si tu l’indiques, on l’utilise seulement pour adapter ton plan,
+            Une allergie est un renseignement de santé. Si tu l'indiques, on l'utilise seulement pour adapter ton plan,
             et tu peux la retirer en tout temps. Lis toujours les étiquettes.
           </p>
           {allergiesRemplies ? (
             <label className="ef__consent">
               <input type="checkbox" checked={okAllergies} onChange={(e) => setOkAllergies(e.target.checked)} />
-              <span>J’accepte que mes allergies servent à adapter mon plan.</span>
+              <span>J'accepte que mes allergies servent à adapter mon plan.</span>
             </label>
           ) : null}
           <button type="button" className="btn" onClick={finish} disabled={bloque} style={{ justifySelf: "start" }}>

@@ -102,7 +102,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
               </div>
               <div className="recipe__body">
                 <p className="recipe__day">
-                  {m.day} · {m.minutes} · À acheter d&apos;ici le {finValiditeFr(semaine)}
+                  {m.day} · {m.minutes} · À acheter d'ici le {finValiditeFr(semaine)}
                 </p>
                 <h2>{m.name}</h2>
                 <Price value={prixSouper(m)} label={`pour ${semaine.people}`} />
