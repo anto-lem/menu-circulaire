@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { money } from "@/lib/data";
 import {
   coutParPortion,
@@ -116,7 +116,16 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
 
 export function Tonight({ semaine }: { semaine: Semaine }) {
   const meals = semaine.meals;
+  // « Ce soir » s'ouvre sur le souper du jour quand il y en a un, sinon sur le
+  // premier. Calculé après le montage : le serveur et le client n'ont pas
+  // forcément le même jour, et un rendu divergent casse l'hydratation.
   const [i, setI] = useState(0);
+  useEffect(() => {
+    const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+    const aujourdhui = jours[new Date().getDay()];
+    const n = meals.findIndex((m) => m.day === aujourdhui);
+    if (n >= 0) setI(n);
+  }, [meals]);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const m = meals[i];
 
@@ -217,11 +226,13 @@ export function Grocery({ semaine }: { semaine: Semaine }) {
         ))}
       </ul>
       <p className="gr__total" aria-live="polite">
-        {sel ? `Chez ${sel}` : "Total de la semaine"} : <strong>{money(total)}</strong>
+        {sel ? `Chez ${sel}` : "Total de la semaine"}, articles en rabais seulement :{" "}
+        <strong>{money(total)}</strong>
       </p>
       <p className="note">
-        Soit {money(coutParPortion(semaine))} la portion pour {semaine.people} personnes. Prix de la circulaire, taxes
-        en sus : le prix en magasin a le dernier mot.
+        Soit {money(coutParPortion(semaine))} la portion pour {semaine.people} personnes. Garde-manger à compléter :
+        les articles que tu as déjà ne sont pas comptés. Prix de la circulaire, taxes en sus : le prix en magasin a le
+        dernier mot.
       </p>
     </div>
   );

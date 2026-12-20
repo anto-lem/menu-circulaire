@@ -68,11 +68,14 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
         <section className="wrap week-hero">
           <h1 className="h1 h1--data">Idées de soupers {semaine.label}</h1>
           <p className="lead rise-2">
-            {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Prix
-            valides jusqu'au {semaine.endLabel}.
+            {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Garde-manger
+            à compléter. Prix valides jusqu'au {semaine.endLabel}.
           </p>
           <div className="rise-3">
-            <Price value={total} label={`au total, soit ${money(coutParPortion(semaine))} la portion`} />
+            <Price
+              value={total}
+              label={`en articles en rabais seulement, soit ${money(coutParPortion(semaine))} la portion`}
+            />
           </div>
         </section>
 
