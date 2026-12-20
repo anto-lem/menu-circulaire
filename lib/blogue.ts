@@ -1,4 +1,6 @@
 import { articlesPublies } from "@/content/blogue";
+import { money } from "./data";
+import { prixSouper, semaineCourante } from "./semaines";
 
 /**
  * Un article est une suite de blocs. Dans le texte d'un bloc :
@@ -53,7 +55,24 @@ export function dateFr(iso: string): string {
   return `${d}${d === 1 ? "er" : ""} ${mois[m - 1]} ${y}`;
 }
 
+/** Remplace les valeurs calculées dans le texte d'un article.
+ *  `{{total:lundi}}` donne le coût du souper, `{{portion:lundi}}` son coût par
+ *  portion, tous deux tirés de content/semaines. Taper ces chiffres à la main,
+ *  c'est accepter qu'ils deviennent faux au prochain changement de prix. */
+export function chiffres(x: string): string {
+  if (!x.includes("{{")) return x;
+  const semaine = semaineCourante();
+  return x.replace(/\{\{(total|portion):([a-z-]+)\}\}/g, (_tout, quoi: string, id: string) => {
+    const meal = semaine.meals.find((m) => m.id === id);
+    if (!meal) return "";
+    const total = prixSouper(meal);
+    return money(quoi === "total" ? total : Math.round((total / semaine.people) * 100) / 100);
+  });
+}
+
 /** Texte brut d'un bloc, sans la syntaxe des liens et du gras. */
 export function texteBrut(x: string): string {
-  return x.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+  return chiffres(x)
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
 }

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { Article, Bloc } from "@/lib/blogue";
+import { chiffres } from "@/lib/blogue";
 import { money } from "@/lib/data";
 import { prixSouper, semaineCourante } from "@/lib/semaines";
 
 /** Rend **gras** et [lien](/chemin). Les liens internes passent par next/link. */
-export function Inline({ x }: { x: string }) {
+export function Inline({ x: brut }: { x: string }) {
+  // Les valeurs calculées sont substituées avant l'analyse du gras et des liens.
+  const x = chiffres(brut);
   const out: ReactNode[] = [];
   const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;

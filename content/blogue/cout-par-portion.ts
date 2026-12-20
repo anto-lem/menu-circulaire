@@ -42,7 +42,7 @@ const article: Article = {
     },
     {
       t: "p",
-      x: "En comptant les articles achetés pour ce souper, on arrive à 10,27 $ pour 4, soit environ **2,57 $ la portion**. Si on ne comptait que la part de patates utilisée, le coût serait encore plus bas. Nous, on compte l'achat complet le premier soir où il sert, pour que le total de la semaine corresponde à ta facture.",
+      x: "En comptant les articles achetés pour ce souper, on arrive à {{total:lundi}} pour 4, soit environ **{{portion:lundi}} la portion**. Si on ne comptait que la part de patates utilisée, le coût serait encore plus bas. Nous, on compte l'achat complet le premier soir où il sert, pour que le total de la semaine corresponde à ta facture.",
     },
     { t: "h2", x: "Ce qu'on compte et ce qu'on ne compte pas", id: "quoi-compter" },
     {
