@@ -66,7 +66,8 @@ export function Footer() {
           Menus Circulaire
         </p>
         <p className="ft__small">
-          Conçu à Québec. Les marques d'épiceries appartiennent à leurs propriétaires et ne nous commanditent pas.
+          Lis toujours l'étiquette de chaque produit avant de l'acheter ou de le cuisiner. Conçu à Québec. Les marques
+          d'épiceries appartiennent à leurs propriétaires et ne nous commanditent pas.
         </p>
       </div>
     </footer>
@@ -129,18 +130,6 @@ export function Price({ value, label }: { value: number; label?: string }) {
         </span>
       ) : null}
     </span>
-  );
-}
-
-/** Allergènes d'un souper. Une liste vide ne promet rien : elle dit seulement
- *  qu'aucun allergène prioritaire ne figure parmi les ingrédients nommés. Le
- *  rappel de lire les étiquettes accompagne toujours la mention. */
-export function Allergenes({ liste }: { liste: string[] }) {
-  return (
-    <p className="allerg">
-      <strong>Allergènes :</strong>{" "}
-      {liste.length > 0 ? liste.join(", ") : "aucun parmi les ingrédients listés"}. Lis toujours les étiquettes.
-    </p>
   );
 }
 

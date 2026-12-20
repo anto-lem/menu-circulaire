@@ -43,11 +43,12 @@ export interface Meal {
   lines: Ligne[];
   pantry: string[];
   steps: string[];
-  /** Allergènes prioritaires (liste de l'ACIA) repérés dans les ingrédients
-   *  nommés de cette recette, achats et garde-manger compris. Une liste vide
-   *  veut dire « aucun parmi les ingrédients listés », jamais « sans danger » :
-   *  la marque achetée peut en contenir d'autres, d'où le rappel de lire les
-   *  étiquettes sur chaque souper. À faire vérifier avant le lancement. */
+  /** PHASE 2, À VALIDER PAR UNE PERSONNE QUALIFIÉE AVANT D'AFFICHER.
+   *  Allergènes prioritaires (liste de l'ACIA) repérés dans les ingrédients
+   *  nommés de cette recette, achats et garde-manger compris. Dérivés par
+   *  lecture des ingrédients, jamais validés : ne rien afficher tant que ce
+   *  n'est pas fait. Les données restent ici exprès, pour ne pas être à
+   *  refaire. Le rappel de lire les étiquettes, lui, reste affiché partout. */
   allergenes: string[];
 }
 

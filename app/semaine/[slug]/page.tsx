@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Allergenes, Footer, Header, Price, WeekNav } from "@/components/Site";
+import { Footer, Header, Price, WeekNav } from "@/components/Site";
 import { EmailForm, Grocery } from "@/components/Interactive";
 import ScrollExpand from "@/components/hx/ScrollExpand";
 import { money, site } from "@/lib/data";
@@ -61,7 +61,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
           <p className="lead rise-2">
             {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Garde-manger
             à compléter. À acheter d'ici le {finValiditeFr(semaine)} : les prix de la circulaire sont valides du jeudi
-            au mercredi, et le prix en magasin a le dernier mot.
+            au mercredi, et le prix en magasin a le dernier mot. Lis toujours l'étiquette de chaque produit.
           </p>
           <div className="rise-3">
             <Price
@@ -121,7 +121,6 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
                 <div>
                   <h3>Dans le garde-manger</h3>
                   <p className="pantry">{m.pantry.join(" · ")}</p>
-                  <Allergenes liste={m.allergenes} />
                 </div>
                 <div>
                   <h3>Étapes</h3>

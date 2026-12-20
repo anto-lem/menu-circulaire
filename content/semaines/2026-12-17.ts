@@ -1,3 +1,5 @@
+// Les champs `allergenes` de ce fichier sont en phase 2, à valider par une
+// personne qualifiée avant d'afficher. Rien ne les rend pour l'instant.
 import type { Semaine } from "@/lib/semaines";
 
 const semaine: Semaine = {

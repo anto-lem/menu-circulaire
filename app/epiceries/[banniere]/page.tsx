@@ -54,7 +54,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
               <h1 className="h1">Soupers avec les rabais de {b.nom}</h1>
               <p className="lead">
                 {lignes.length > 0
-                  ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${finValiditeFr(semaine)}.`
+                  ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${finValiditeFr(semaine)}. Lis toujours l'étiquette de chaque produit.`
                   : `Cette semaine, ${semaine.label}, nos soupers n'utilisent aucun rabais de ${b.nom}.`}
               </p>
               {total > 0 ? <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} /> : null}

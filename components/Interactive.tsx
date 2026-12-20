@@ -13,7 +13,7 @@ import {
   type Banniere,
   type Semaine,
 } from "@/lib/semaines";
-import { Allergenes, Price } from "./Site";
+import { Price } from "./Site";
 
 /** Le courriel voyage entre l'inscription et le questionnaire sans passer par
  *  l'URL. sessionStorage meurt avec l'onglet, et on le vide à la fin du
@@ -179,7 +179,6 @@ export function Tonight({ semaine }: { semaine: Semaine }) {
                 </li>
               ))}
           </ul>
-          <Allergenes liste={m.allergenes} />
           <Link href={`/semaine/${semaine.slug}#${m.id}`} className="link">
             Voir la recette
           </Link>
