@@ -4,6 +4,10 @@ export const site = {
   name: "Menus Circulaire",
   url: "https://menuscirculaire.ca",
   email: "antoine.lemieux10@gmail.com",
+  /** À remplir avant le lancement. Les phrases qui en dépendent ne s'affichent
+   *  pas tant que la valeur est vide : aucun crochet ne doit paraître au rendu. */
+  formeJuridique: "",
+  adressePostale: "",
 };
 
 /** La palette en hexadécimal, pour le code qui ne peut pas lire une variable CSS.
