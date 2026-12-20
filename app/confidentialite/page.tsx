@@ -41,8 +41,7 @@ export default function Page() {
         <li>la taille de ton foyer;</li>
         <li>le nombre de soupers que tu veux par semaine;</li>
         <li>ton épicerie habituelle;</li>
-        <li>le temps que tu veux passer à cuisiner;</li>
-        <li>tes allergies, seulement si tu choisis de les indiquer.</li>
+        <li>le temps que tu veux passer à cuisiner.</li>
       </ul>
       <p>
         Pour l'instant, le service est gratuit et on ne te demande aucun paiement. Quand une offre payante ouvrira,
@@ -52,18 +51,13 @@ export default function Page() {
       <h2>Pourquoi on les utilise</h2>
       <ul>
         <li>t'envoyer ton plan de soupers chaque jeudi;</li>
-        <li>adapter ce plan à ton foyer, à ton épicerie et à tes allergies;</li>
+        <li>adapter ce plan à ton foyer et à ton épicerie;</li>
         <li>répondre à tes messages;</li>
         <li>prouver que tu as accepté de recevoir nos courriels.</li>
       </ul>
       <p>On n'utilise pas tes données pour autre chose. On ne les vend pas et on ne les loue pas.</p>
 
-      <h2>Les allergies</h2>
-      <p>
-        Une allergie est un renseignement de santé. On la demande seulement avec ton accord exprès, dans le
-        questionnaire, et tu peux laisser le champ vide. On l'utilise uniquement pour adapter ton plan. Tu peux la
-        modifier ou la retirer en tout temps.
-      </p>
+      <h2>Étiquettes</h2>
       <p>
         Un plan ne remplace jamais la lecture des étiquettes. Lis toujours l'étiquette de chaque produit avant de
         l'acheter ou de le cuisiner.
