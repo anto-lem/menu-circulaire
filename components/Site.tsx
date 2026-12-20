@@ -56,6 +56,7 @@ export function Footer() {
             <Link href="/inscription">Inscription</Link>
           </nav>
           <nav aria-label="Informations" className="ft__links">
+            <Link href="/qui-sommes-nous">Qui sommes-nous</Link>
             <Link href="/sources-et-avertissement">Sources et avertissement</Link>
             <Link href="/confidentialite">Confidentialité</Link>
             <Link href="/conditions">Conditions d'utilisation</Link>

@@ -19,9 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url("/blogue", tousLesArticles()[0]?.date ?? statiques),
     ...tousLesArticles().map((a) => url(`/blogue/${a.slug}`, a.maj ?? a.date)),
     url("/comment-ca-marche", statiques),
+    url("/qui-sommes-nous", "2026-12-20"),
     url("/prix", statiques),
     url("/sources-et-avertissement", statiques),
-    url("/confidentialite", statiques),
+    url("/confidentialite", "2026-12-20"),
     url("/conditions", statiques),
   ];
 }
