@@ -55,7 +55,7 @@ export default function Prix() {
             <div className="prose" style={{ marginTop: "3rem" }}>
               <p>Prix en dollars canadiens, taxes en sus. 14 jours d'essai, annulation en tout temps.</p>
               <p className="note">
-                Allergies : on retire les aliments que tu nous indiques, mais lis toujours les étiquettes en magasin.
+                Lis toujours l'étiquette de chaque produit avant de l'acheter ou de le cuisiner.
               </p>
             </div>
           </div>

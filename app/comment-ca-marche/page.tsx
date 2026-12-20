@@ -51,7 +51,7 @@ export default function How() {
             <ul>
               <li>Les vrais rabais : on compare au prix habituel, pas seulement au pourcentage affiché.</li>
               <li>Ton foyer : nombre de personnes, nombre de soupers, temps le soir.</li>
-              <li>Tes restrictions : allergies, aliments détestés et, avec Sur mesure, ton régime.</li>
+              <li>Tes restrictions : aliments détestés et, avec Sur mesure, ton régime.</li>
               <li>Les restes : un sac de patates acheté lundi sert encore mardi et vendredi.</li>
             </ul>
             <p>

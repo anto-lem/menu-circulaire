@@ -35,7 +35,6 @@ export const plans = [
       "5 soupers pour 4 personnes",
       "Maxi, Super C, IGA, Metro et Provigo",
       "Liste d'épicerie par magasin",
-      "Allergènes indiqués sur chaque recette",
     ],
   },
   {
@@ -49,7 +48,7 @@ export const plans = [
       "Portions pour 1 à 8 personnes",
       "3, 5 ou 7 soupers par semaine",
       "Ton épicerie préférée",
-      "Allergies et aliments détestés retirés",
+      "Aliments détestés retirés",
       "Soupers de 20, 30 ou 45 minutes",
       "1 souper à remplacer par semaine",
     ],
@@ -82,7 +81,7 @@ export const faq = [
   },
   {
     q: "Et mes allergies?",
-    a: "Tu les indiques à l'inscription et on retire ces aliments de tes menus. Lis quand même les étiquettes en magasin : les recettes ne remplacent pas un avis médical.",
+    a: "On ne demande pas tes allergies pour l'instant, et nos menus ne sont pas adaptés aux allergies. Lis toujours l'étiquette de chaque produit avant de l'acheter ou de le cuisiner.",
   },
   {
     q: "Pourquoi le jeudi?",

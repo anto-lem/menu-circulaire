@@ -52,7 +52,7 @@ const article: Article = {
     },
     {
       q: "Ces recettes conviennent-elles aux allergies?",
-      a: "Les recettes publiques ne sont pas adaptées aux allergies. Avec un forfait payant, on retire les aliments que tu nous indiques. Lis toujours les étiquettes en magasin.",
+      a: "Non. On ne demande pas tes allergies pour l'instant et nos recettes ne sont pas adaptées aux allergies. Lis toujours l'étiquette de chaque produit avant de l'acheter ou de le cuisiner.",
     },
   ],
   lies: ["planifier-soupers-semaine-circulaire", "calculer-cout-par-portion"],
