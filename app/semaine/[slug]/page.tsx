@@ -6,16 +6,7 @@ import { EmailForm, Grocery } from "@/components/Interactive";
 import ScrollExpand from "@/components/hx/ScrollExpand";
 import { money, site } from "@/lib/data";
 import { filAriane, pageMeta } from "@/lib/seo";
-import {
-  bannieres,
-  coutParPortion,
-  listeFr,
-  prixSouper,
-  semaineParSlug,
-  totalSemaine,
-  totauxParBanniere,
-  toutesLesSemaines,
-} from "@/lib/semaines";
+import { bannieres, coutParPortion, finValiditeFr, listeFr, prixSouper, semaineParSlug, totalSemaine, totauxParBanniere, toutesLesSemaines } from "@/lib/semaines";
 
 export function generateStaticParams() {
   return toutesLesSemaines().map((s) => ({ slug: s.slug }));
@@ -69,7 +60,8 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
           <h1 className="h1 h1--data">Idées de soupers {semaine.label}</h1>
           <p className="lead rise-2">
             {meals.length} soupers pour {semaine.people} personnes, montés avec les rabais de la circulaire. Garde-manger
-            à compléter. Prix valides jusqu'au {semaine.endLabel}.
+            à compléter. À acheter d'ici le {finValiditeFr(semaine)} : les prix de la circulaire sont valides du jeudi
+            au mercredi, et le prix en magasin a le dernier mot.
           </p>
           <div className="rise-3">
             <Price
@@ -81,8 +73,8 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
 
         <section className="expand" aria-label="Le souper vedette de la semaine">
           <ScrollExpand
-            image={(meals.find((m) => m.id === "jeudi") ?? meals[0]).photo}
-            alt={(meals.find((m) => m.id === "jeudi") ?? meals[0]).alt}
+            image={(meals[3] ?? meals[0]).photo}
+            alt={(meals[3] ?? meals[0]).alt}
             title={`${meals.length} soupers, ${money(total)} pour la semaine.`}
             body={`Soit ${money(coutParPortion(semaine))} la portion, pour ${semaine.people} personnes.`}
           />
@@ -110,7 +102,7 @@ export default async function Week({ params }: { params: Promise<{ slug: string 
               </div>
               <div className="recipe__body">
                 <p className="recipe__day">
-                  {m.day} · {m.minutes}
+                  {m.day} · {m.minutes} · À acheter d&apos;ici le {finValiditeFr(semaine)}
                 </p>
                 <h2>{m.name}</h2>
                 <Price value={prixSouper(m)} label={`pour ${semaine.people}`} />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { money } from "@/lib/data";
 import {
   coutParPortion,
@@ -116,16 +116,11 @@ export function EmailForm({ source, dark = false }: { source: string; dark?: boo
 
 export function Tonight({ semaine }: { semaine: Semaine }) {
   const meals = semaine.meals;
-  // « Ce soir » s'ouvre sur le souper du jour quand il y en a un, sinon sur le
-  // premier. Calculé après le montage : le serveur et le client n'ont pas
-  // forcément le même jour, et un rendu divergent casse l'hydratation.
+  // Les soupers n'ont plus de jour de semaine : le sélecteur s'ouvre sur le
+  // premier. Pointer vers « le prochain non encore fait » demanderait de garder
+  // en mémoire ce que la personne a déjà cuisiné, donc du stockage par visiteur
+  // que la politique de confidentialité ne prévoit pas.
   const [i, setI] = useState(0);
-  useEffect(() => {
-    const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-    const aujourdhui = jours[new Date().getDay()];
-    const n = meals.findIndex((m) => m.day === aujourdhui);
-    if (n >= 0) setI(n);
-  }, [meals]);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const m = meals[i];
 
@@ -141,7 +136,7 @@ export function Tonight({ semaine }: { semaine: Semaine }) {
 
   return (
     <div className="tn">
-      <div className="tn__pick" role="group" aria-label="Choisis un soir">
+      <div className="tn__pick" role="group" aria-label="Choisis un souper">
         {meals.map((x, idx) => (
           <button
             key={x.id}

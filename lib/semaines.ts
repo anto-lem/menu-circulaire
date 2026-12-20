@@ -144,6 +144,20 @@ export function listeFr(noms: string[]): string {
   return `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
 }
 
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const MOIS = [
+  "janvier", "février", "mars", "avril", "mai", "juin",
+  "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+];
+
+/** « mercredi 23 décembre », calculé depuis la date de fin de validité.
+ *  Construit en UTC : un Date local décalerait d'un jour à l'ouest de Greenwich. */
+export function finValiditeFr(semaine: Semaine): string {
+  const [a, m, j] = semaine.end.split("-").map(Number);
+  const d = new Date(Date.UTC(a, m - 1, j));
+  return `${JOURS[d.getUTCDay()]} ${j} ${MOIS[m - 1]}`;
+}
+
 function arrondi(v: number): number {
   return Math.round(v * 100) / 100;
 }

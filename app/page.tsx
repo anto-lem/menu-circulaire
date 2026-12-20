@@ -7,7 +7,7 @@ import { CapsuleStackLazy as CapsuleStack } from "@/components/hx/Lazy";
 import LightRays from "@/components/hx/LightRaysLazy";
 import { faq, money, palette, plans } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
-import { coutParPortion, prixSouper, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
+import { coutParPortion, finValiditeFr, prixSouper, semaineCourante, totalSemaine, totauxParBanniere } from "@/lib/semaines";
 
 export const metadata: Metadata = pageMeta({
   title: "Menus Circulaire · Soupers de la semaine avec les rabais de la circulaire",
@@ -27,7 +27,8 @@ export default function Home() {
     title: `${m.day} : ${m.short.toLowerCase()}`,
     text: `${m.name}. ${money(prixSouper(m))} pour ${semaine.people}.`,
   }));
-  const vedette = semaine.meals.find((m) => m.id === "jeudi") ?? semaine.meals[0];
+  // Choix éditorial : le quatrième souper, le plus photogénique de la semaine.
+  const vedette = semaine.meals[3] ?? semaine.meals[0];
 
   return (
     <>
@@ -73,13 +74,16 @@ export default function Home() {
           <ScrollExpand body={`${semaine.meals.length} soupers pour ${semaine.people}, ${money(total)} avec les rabais de la semaine.`} />
         </section>
 
-        <section className="section field-white round-top" aria-labelledby="ce-soir">
+        <section className="section field-white round-top" aria-labelledby="cinq-soupers">
           <div className="wrap">
             <div className="section__head">
-              <h2 id="ce-soir" className="h2">
-                Qu'est-ce qu'on mange ce soir?
+              <h2 id="cinq-soupers" className="h2">
+                Qu'est-ce qu'on mange cette semaine?
               </h2>
-              <p className="lead">Choisis un soir de la semaine pour voir le souper, ce qu'il coûte et où l'acheter.</p>
+              <p className="lead">
+                Choisis un souper pour voir ce qu'il coûte et où l'acheter. À acheter d'ici le{" "}
+                {finValiditeFr(semaine)}.
+              </p>
             </div>
             <Tonight semaine={semaine} />
           </div>

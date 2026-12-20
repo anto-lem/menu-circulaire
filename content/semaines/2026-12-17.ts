@@ -9,8 +9,8 @@ const semaine: Semaine = {
   people: 4,
   meals: [
     {
-      id: "lundi",
-      day: "Lundi",
+      id: "souper-1",
+      day: "Souper 1",
       short: "Poulet rôti",
       name: "Cuisses de poulet rôties, patates et carottes",
       minutes: "45 min, dont 10 actives",
@@ -31,8 +31,8 @@ const semaine: Semaine = {
       ],
     },
     {
-      id: "mardi",
-      day: "Mardi",
+      id: "souper-2",
+      day: "Souper 2",
       short: "Porc moutarde",
       name: "Porc à la moutarde, choux de Bruxelles",
       minutes: "30 min",
@@ -53,8 +53,8 @@ const semaine: Semaine = {
       ],
     },
     {
-      id: "mercredi",
-      day: "Mercredi",
+      id: "souper-3",
+      day: "Souper 3",
       short: "Cari coco",
       name: "Cari de poulet au lait de coco et riz",
       minutes: "25 min",
@@ -75,8 +75,8 @@ const semaine: Semaine = {
       ],
     },
     {
-      id: "jeudi",
-      day: "Jeudi",
+      id: "souper-4",
+      day: "Souper 4",
       short: "Pâtes gratinées",
       name: "Pâtes gratinées, sauce tomate et bacon",
       minutes: "25 min",
@@ -97,8 +97,8 @@ const semaine: Semaine = {
       ],
     },
     {
-      id: "vendredi",
-      day: "Vendredi",
+      id: "souper-5",
+      day: "Souper 5",
       short: "Saumon",
       name: "Saumon au four, patates rôties, concombres",
       minutes: "30 min",
