@@ -92,7 +92,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: var(--paper);
   border-bottom: 1px solid transparent;
 }
 .hd__in {
@@ -731,7 +731,7 @@ p {
 }
 .plan__sub {
   font-size: 0.95rem;
-  opacity: 0.75;
+  color: var(--ink-2);
 }
 .plan ul {
   list-style: none;
@@ -848,7 +848,7 @@ p {
   position: sticky;
   top: 72px;
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: var(--paper);
   padding-block: 0.75rem;
 }
 .daynav__in {
@@ -996,8 +996,10 @@ p {
 .gr__list li + li {
   border-top: 1px solid var(--paper-2);
 }
+/* Le filtre masque les autres magasins : les atténuer laissait du texte à
+   0,25 d'opacité, illisible et quand même lu par les lecteurs d'écran. */
 .gr__list li.is-dim {
-  opacity: 0.25;
+  display: none;
 }
 .gr__price {
   text-align: right;
