@@ -5,7 +5,6 @@ const semaine: Semaine = {
   label: "du 17 au 23 décembre",
   start: "2026-12-17",
   end: "2026-12-23",
-  endLabel: "mercredi 23 décembre",
   people: 4,
   meals: [
     {

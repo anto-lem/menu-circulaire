@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import type { Article, Bloc } from "@/lib/blogue";
 import { chiffres } from "@/lib/blogue";
 import { money } from "@/lib/data";
-import { prixSouper, semaineCourante } from "@/lib/semaines";
+import { finValiditeFr, prixSouper, semaineCourante } from "@/lib/semaines";
 
 /** Rend **gras** et [lien](/chemin). Les liens internes passent par next/link. */
 export function Inline({ x: brut }: { x: string }) {
@@ -61,7 +61,7 @@ function SemaineEnCours() {
         ))}
       </ul>
       <p className="bsemaine__note">
-        Semaine {s.label}. Prix de la circulaire, avant taxes, valides jusqu'au {s.endLabel}.
+        Semaine {s.label}. Prix de la circulaire, avant taxes, valides jusqu'au {finValiditeFr(s)}.
       </p>
     </div>
   );

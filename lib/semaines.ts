@@ -58,8 +58,6 @@ export interface Semaine {
   label: string;
   start: string;
   end: string;
-  /** « mercredi 23 décembre » */
-  endLabel: string;
   people: number;
   meals: Meal[];
 }

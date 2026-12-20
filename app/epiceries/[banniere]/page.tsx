@@ -6,15 +6,7 @@ import { EmailForm } from "@/components/Interactive";
 import { CapsuleStackLazy as CapsuleStack } from "@/components/hx/Lazy";
 import { money } from "@/lib/data";
 import { filAriane, pageMeta } from "@/lib/seo";
-import {
-  banniereParSlug,
-  bannieres,
-  prixSouper,
-  semaineCourante,
-  soupersAvecBanniere,
-  totalBanniere,
-  totauxParBanniere,
-} from "@/lib/semaines";
+import { banniereParSlug, bannieres, finValiditeFr, prixSouper, semaineCourante, soupersAvecBanniere, totalBanniere, totauxParBanniere } from "@/lib/semaines";
 
 export function generateStaticParams() {
   return bannieres.map((b) => ({ banniere: b.slug }));
@@ -62,7 +54,7 @@ export default async function Epicerie({ params }: { params: Promise<{ banniere:
               <h1 className="h1">Soupers avec les rabais de {b.nom}</h1>
               <p className="lead">
                 {lignes.length > 0
-                  ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${semaine.endLabel}.`
+                  ? `Cette semaine, ${semaine.label} : ce que nos soupers achètent chez ${b.nom}. Prix de la circulaire, valides jusqu'au ${finValiditeFr(semaine)}.`
                   : `Cette semaine, ${semaine.label}, nos soupers n'utilisent aucun rabais de ${b.nom}.`}
               </p>
               {total > 0 ? <Price value={total} label={`à acheter chez ${b.nom} cette semaine`} /> : null}
