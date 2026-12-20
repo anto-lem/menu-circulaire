@@ -48,7 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 name: site.name,
                 url: site.url,
                 logo: `${site.url}/assets/favicon.svg`,
-                email: site.email,
                 areaServed: { "@type": "AdministrativeArea", name: "Québec" },
               },
               {
