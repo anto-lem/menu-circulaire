@@ -9,6 +9,11 @@ const CHAMPS = {
   allergies: "ALLERGIES",
 } as const;
 
+/** La date du jour côté serveur, en AAAA-MM-JJ. */
+function aujourdhui(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 function clean(v: unknown, max = 200): string | null {
   return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 }
@@ -53,10 +58,15 @@ export async function POST(req: Request) {
       const v = champ === "allergies" ? allergies : clean(body[champ]);
       if (v) attributes[attribut] = v;
     }
+    // Preuve du consentement au renseignement de santé. La date vient du
+    // serveur, jamais d'une valeur fournie par le client.
+    if (allergies && body.consentementAllergies === true) {
+      attributes.ALLERGIES_CONSENTEMENT_LE = aujourdhui();
+    }
   } else {
     const source = clean(body.source, 40);
     if (source) attributes.SOURCE = source;
-    attributes.CONSENTEMENT_LE = new Date().toISOString().slice(0, 10);
+    attributes.CONSENTEMENT_LE = aujourdhui();
   }
 
   try {
