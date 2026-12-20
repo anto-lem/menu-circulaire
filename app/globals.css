@@ -1061,6 +1061,38 @@ p {
   display: grid;
   gap: 0.4rem;
 }
+/* Tableaux des pages légales. Défilent dans leur propre conteneur : le corps
+   de la page ne doit jamais défiler horizontalement. */
+.tablewrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+}
+.tablewrap table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 34rem;
+  text-align: left;
+}
+.tablewrap th,
+.tablewrap td {
+  padding: 0.9rem 1.1rem;
+  vertical-align: top;
+}
+.tablewrap thead th {
+  font-family: var(--sans);
+  font-weight: 700;
+  background: var(--sage-2);
+}
+.tablewrap tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tablewrap tbody tr + tr th,
+.tablewrap tbody tr + tr td {
+  border-top: 1px solid var(--sage-2);
+}
+
 .note {
   background: var(--butter);
   border-radius: var(--radius-sm);
