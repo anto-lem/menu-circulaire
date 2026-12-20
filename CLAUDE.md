@@ -8,7 +8,7 @@ On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
 
 - Public : familles et personnes au Québec qui veulent manger pour moins cher sans planifier.
 - Concurrents directs : Planepicerie (59,99 $/an, bibliothèque de recettes) et SOSCuisine (dès 13,95 $/mois, axé santé).
-- Notre angle : le plan est décidé pour toi, ajusté à ton foyer et à tes allergies, pour 35 $ par an.
+- Notre angle : le plan est décidé pour toi, ajusté à ton foyer et à ton épicerie, pour 35 $ par an.
 
 ## Stack
 
@@ -16,8 +16,9 @@ On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
 - Polices : Fraunces (titres) et Figtree (texte), via `@fontsource-variable`.
 - Hébergement : Vercel, projet `menuscirculaire` (compte personnel). Chaque push sur `main` déploie en production.
 - Infolettre : Brevo via `BREVO_API_KEY` et `BREVO_LIST_ID` (variables Vercel). `app/api/inscription/route.ts` crée ou met à jour le contact par REST, sans SDK. Sans `BREVO_API_KEY`, l'API répond `stocke: false` et n'enregistre rien ; un refus de Brevo renvoie 502. Le client vérifie `stocke === true` avant de confirmer : il ne faut jamais remercier un abonné dont le courriel n'est pas enregistré.
-- Huit attributs sont écrits dans Brevo. À l'inscription : `SOURCE` (d'où vient l'abonné) et `CONSENTEMENT_LE` (date du consentement). Au questionnaire : `FOYER`, `SOUPERS`, `EPICERIE`, `TEMPS`, `ALLERGIES`, et `ALLERGIES_CONSENTEMENT_LE` seulement quand le champ allergies est rempli et que la case distincte est cochée. Les deux dates viennent du serveur, jamais d'une valeur fournie par le client.
-- **Un attribut absent de Brevo est ignoré sans erreur.** L'appel réussit, la réponse est `stocke: true`, et la valeur disparaît en silence. Les huit doivent donc exister dans Brevo avant la première inscription, et tout nouvel attribut doit y être créé d'abord.
+- Six attributs sont écrits dans Brevo. À l'inscription : `SOURCE` (d'où vient l'abonné) et `CONSENTEMENT_LE` (date du consentement, venue du serveur, jamais d'une valeur fournie par le client). Au questionnaire : `FOYER`, `SOUPERS`, `EPICERIE` et `TEMPS`.
+- `ALLERGIES` et `ALLERGIES_CONSENTEMENT_LE` existent encore dans Brevo mais ne sont plus écrits : les allergies sont passées en phase 2. Ne pas les remettre sans relire la règle plus bas.
+- **Un attribut absent de Brevo est ignoré sans erreur.** L'appel réussit, la réponse est `stocke: true`, et la valeur disparaît en silence. Tout nouvel attribut doit donc exister dans Brevo avant que le code l'envoie.
 
 Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 
@@ -33,9 +34,9 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 - Français du Québec, tutoiement, phrases courtes. Aucun tiret cadratin (—).
 - Ne jamais inventer de témoignages, de nombre d'abonnés, de statistiques ni de « recommandé par des nutritionnistes ». Pas d'étiquette « Le plus choisi ».
 - Le titre « nutritionniste » est réservé aux membres de l'ODNQ : ne l'utiliser que pour une personne confirmée membre.
-- Allergies : toujours rappeler de lire les étiquettes. Aucune promesse santé ou perte de poids.
-- Consentement : la case de l'étape 1 n'est jamais précochée et reste obligatoire. Le champ allergies est facultatif et porte son texte d'aide ; s'il est rempli, une case distincte, elle aussi non précochée, devient obligatoire, et le bouton Terminer reste inactif tant qu'elle ne l'est pas. Le refus existe aussi côté serveur : des allergies sans le drapeau `consentementAllergies` renvoient 400, pour qu'un appel direct à l'API ne contourne pas la case. La date de ce consentement est conservée dans `ALLERGIES_CONSENTEMENT_LE`.
-- Les allergènes d'un souper (`allergenes` dans `content/semaines`) sont dérivés des seuls ingrédients nommés, selon la liste des allergènes prioritaires de l'ACIA. Une liste vide s'affiche « aucun parmi les ingrédients listés », jamais « sans danger ».
+- Toujours rappeler de lire les étiquettes. Le rappel est au pied de page, donc sur toutes les pages, plus une mention sur le chapeau de la page de semaine et des pages d'épicerie. Aucune promesse santé ou perte de poids.
+- **Allergies : phase 2.** Ne rien collecter ni afficher sans validation par une personne qualifiée et sans consentement séparé. Le site ne demande aucune allergie, n'affiche aucun allergène, et ne promet nulle part d'adapter un plan aux allergies. Les données `allergenes` de `content/semaines` restent en place, dérivées des ingrédients nommés mais jamais validées : elles attendent la phase 2.
+- Consentement : la case de l'étape 1 n'est jamais précochée et reste obligatoire. Le questionnaire se termine sur les quatre questions, sans champ libre.
 - Le courriel ne doit apparaître dans aucune URL : il voyage par `sessionStorage` entre l'inscription et le questionnaire, et il est effacé à la fin du parcours. Une adresse en chaîne de requête finit dans l'historique, les journaux et l'en-tête `Referer`.
 - Prix : en dollars canadiens, « taxes en sus ». Forfaits : Gratuit ; Essentiel 35 $/an ou 11,97 $ aux 3 mois ; Sur mesure 8,99 $/mois ou 79 $/an ; tarif fondateur 29 $/an pour les 500 premiers.
 - Les prix des circulaires sont des faits de la semaine : indiquer la période de validité (jeudi au mercredi) et que le prix en magasin a le dernier mot.
