@@ -55,6 +55,8 @@ export const plans = [
   },
   {
     id: "sur-mesure",
+    /** Pas de paiement branché : le forfait s'affiche comme à venir, sans action d'achat. */
+    aVenir: true,
     name: "Sur mesure",
     price: "8,99 $",
     sub: "par mois, ou 79 $ par an",

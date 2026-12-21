@@ -758,6 +758,17 @@ p {
   background: var(--butter);
   color: var(--ink);
 }
+/* Statut, pas appel à l'action : la sauge le distingue du badge « Recommandé »,
+   qui est en tomate. Sauge sur papier donne 8,96:1. */
+.plan__badge--avenir {
+  background: var(--sage);
+  color: var(--paper);
+}
+.plan__avenir {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
 .plan__badge {
   justify-self: start;
   background: var(--tomato);

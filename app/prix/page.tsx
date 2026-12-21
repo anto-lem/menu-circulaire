@@ -34,6 +34,7 @@ export default function Prix() {
             <div className="plans">
               {plans.map((p) => (
                 <article key={p.id} className={`plan${p.featured ? " plan--featured" : ""}`}>
+                  {p.aVenir ? <span className="plan__badge plan__badge--avenir">À venir</span> : null}
                   {p.featured ? <span className="plan__badge">Recommandé</span> : null}
                   <h2 className="plan__name">{p.name}</h2>
                   <div>
@@ -46,9 +47,13 @@ export default function Prix() {
                       <li key={i}>{i}</li>
                     ))}
                   </ul>
-                  <Link href="/inscription" className={`btn${p.featured ? "" : " btn--ghost"}`}>
-                    {p.id === "gratuit" ? "Recevoir le menu gratuit" : "Commencer gratuitement"}
-                  </Link>
+                  {p.aVenir ? (
+                    <p className="plan__avenir">Disponible bientôt. Reçois d'abord ton plan gratuit.</p>
+                  ) : (
+                    <Link href="/inscription" className={`btn${p.featured ? "" : " btn--ghost"}`}>
+                      {p.id === "gratuit" ? "Recevoir le menu gratuit" : "Commencer gratuitement"}
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>
