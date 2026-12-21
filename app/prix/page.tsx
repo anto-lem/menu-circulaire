@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Prix et forfaits",
   description:
-    "Menu public gratuit chaque jeudi. Plan personnalisé Essentiel à 35 $ par an, ou Sur mesure pour les régimes et les allergies.",
+    "Menu public gratuit chaque jeudi. Plan personnalisé Essentiel à 35 $ par an, ou Sur mesure pour les régimes et les familles qui mangent différemment.",
   path: "/prix",
 });
 
