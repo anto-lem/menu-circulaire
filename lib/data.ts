@@ -61,7 +61,7 @@ export const plans = [
     pitch: "Pour les régimes et les familles qui mangent différemment.",
     items: [
       "Tout l'Essentiel",
-      "Végé, végane, sans gluten, sans lactose, keto, halal",
+      "Végé, végane, keto, halal",
       "Plusieurs profils dans le même foyer",
       "Boîtes à lunch du lendemain",
       "Jusqu'à 2 épiceries combinées",
