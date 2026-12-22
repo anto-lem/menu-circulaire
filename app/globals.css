@@ -1784,3 +1784,52 @@ p {
 .barticle__h1 {
   font-size: clamp(1.75rem, 4.4vw, 3.6rem);
 }
+
+/* Page d'attente du domaine. Seule au monde : elle n'hérite d'aucun gabarit du
+   site, donc elle porte sa propre mise en page. Mêmes tokens, mêmes polices. */
+.soon {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6vw, 5rem) 0;
+  background: var(--paper);
+}
+.soon__in {
+  width: var(--wrap);
+  max-width: 44rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.soon__brand {
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.soon__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  text-wrap: balance;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  margin: 0;
+}
+.soon__lead {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  color: var(--ink-2);
+  max-width: 34ch;
+}
+.soon__status {
+  font-weight: 600;
+  background: var(--butter);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  justify-self: start;
+}
+.soon__en {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
