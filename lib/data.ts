@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Menus Circulaire",
-  url: "https://menuscirculaire.ca",
+  url: "https://menucirculaire.ca",
   email: "antoine.lemieux10@gmail.com",
   /** À remplir avant le lancement. Les phrases qui en dépendent ne s'affichent
    *  pas tant que la valeur est vide : aucun crochet ne doit paraître au rendu. */

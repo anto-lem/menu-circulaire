@@ -2,7 +2,7 @@
 
 ## Le projet
 
-Menus Circulaire (menuscirculaire.ca) transforme les rabais des circulaires d'épicerie du Québec en plans de soupers.
+Menus Circulaire (menucirculaire.ca) transforme les rabais des circulaires d'épicerie du Québec en plans de soupers.
 Chaque jeudi, l'abonné reçoit 5 soupers simples, la liste d'épicerie par magasin et le coût total.
 On ne livre pas de repas : on dit quoi acheter et comment cuisiner.
 

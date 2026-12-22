@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Page d'attente du domaine menuscirculaire.ca. Volontairement seule : aucun
+/** Page d'attente du domaine menucirculaire.ca. Volontairement seule : aucun
  *  en-tête, aucun pied de page, aucun lien, aucun formulaire, aucune collecte.
  *  Le site complet reste servi sur l'adresse vercel.app. */
 export default function Bientot() {

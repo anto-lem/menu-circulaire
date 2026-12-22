@@ -1,6 +1,6 @@
 # Menus Circulaire
 
-Site de menuscirculaire.ca (Next.js, hébergé sur Vercel).
+Site de menucirculaire.ca (Next.js, hébergé sur Vercel).
 
 - `content/semaines/` : une semaine de menus par fichier, nommé par la date du jeudi.
 - `lib/semaines.ts` : les types, la semaine courante, la liste des semaines, les bannières et les totaux.
