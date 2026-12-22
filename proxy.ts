@@ -8,7 +8,14 @@ import type { NextRequest } from "next/server";
  *
  * Next 16 : ce fichier s'appelait `middleware.ts` avant.
  */
-const DOMAINES_EN_ATTENTE = new Set(["menuscirculaire.ca", "www.menuscirculaire.ca"]);
+const DOMAINES_EN_ATTENTE = new Set([
+  "menucirculaire.ca",
+  "www.menucirculaire.ca",
+  // Les variantes avec « s » restent reconnues : le nom de la marque en porte
+  // un, et une faute de frappe courante ne doit pas laisser voir le site.
+  "menuscirculaire.ca",
+  "www.menuscirculaire.ca",
+]);
 
 const PAGE = "/bientot";
 
