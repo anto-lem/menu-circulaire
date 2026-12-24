@@ -13,7 +13,7 @@ export default function Bientot() {
   return (
     <main className="soon">
       <div className="soon__in">
-        <img className="soon__brand" src="/assets/logo/logo-1-ligne.svg" alt="Menu Circulaire" width={927} height={126} />
+        <img className="soon__brand" src="/assets/logo/logo-1-ligne.svg" alt="Menu Circulaire" width={1001} height={126} />
         <h1 className="soon__title">Tes soupers, à partir des rabais.</h1>
         <p className="soon__lead">
           Menus Circulaire prépare un courriel chaque jeudi : 5 soupers à partir des rabais d&apos;épicerie, avec la

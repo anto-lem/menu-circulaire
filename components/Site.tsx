@@ -17,7 +17,7 @@ export function Header({ current }: { current?: string }) {
       </a>
       <div className="wrap hd__in">
         <Link href="/" className="logo" aria-label="Menu Circulaire, accueil">
-          <img src="/assets/logo/logo-1-ligne.svg" alt="" width={927} height={126} />
+          <img src="/assets/logo/logo-1-ligne.svg" alt="" width={1001} height={126} />
         </Link>
         <nav aria-label="Navigation principale" className="hd__nav">
           {nav.map((n) => (
