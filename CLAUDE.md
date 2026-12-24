@@ -27,7 +27,7 @@ Commandes : `npm install`, `npm run dev`, `npm run build`, `npx tsc --noEmit`.
 - `lib/data.ts` : la semaine en cours (`week`), les 5 recettes (`meals`), les forfaits (`plans`), la FAQ (`faq`), `money()`.
 - `components/Site.tsx` : Header, Footer, Price, Steps. `components/Interactive.tsx` (client) : EmailForm, Tonight, Grocery. `components/Legal.tsx`.
 - `app/` : accueil, `semaine/[slug]`, `comment-ca-marche`, `prix`, `inscription` (+ `Signup.tsx`), `sources-et-avertissement`, `confidentialite`, `conditions`, `sitemap.ts`, `robots.ts`.
-- `public/assets/plats/` : photos des 5 soupers (960 x 1200, JPEG). `public/assets/world/` : film du comptoir (`scene-01.mp4` 1080p, `scene-01-mobile.mp4`) et affiches `.webp`. `public/assets/cover.jpg` (partage social), `favicon.svg`.
+- `public/assets/plats/` : photos des 5 soupers (960 x 1200, JPEG). `public/assets/world/` : film du comptoir (`scene-01.mp4` 1080p, `scene-01-mobile.mp4`) et affiches `.webp`. `public/assets/cover.jpg` (partage social), `favicon.svg`. `public/assets/logo/logo-1-ligne.svg` : logo de l'en-tête et de la page d'attente (texte déjà tracé, aucune police à charger).
 
 ## Règles de contenu (non négociables)
 
